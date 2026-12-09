@@ -58,6 +58,53 @@
     background: color-mix(in oklab, var(--sc-surface) 94%, transparent);
     border-bottom: 1px solid var(--sc-hairline);
   }
+  /* section links land below the fixed header, not under it */
+  .sc-section[id] { scroll-margin-top: var(--chrome-h); }
+
+  /* menu: phones and tablets, where the section links do not fit the bar */
+  .menu-toggle {
+    display: none; align-items: center; gap: var(--sc-2);
+    min-height: 2.75rem; padding: 0 0.95rem 0 1.1rem;
+    font: inherit; font-size: var(--sc-t-sm); font-weight: 600; color: var(--sc-ink);
+    background: var(--sc-surface); border: 1px solid var(--sc-hairline-strong); border-radius: var(--sc-r-pill);
+    cursor: pointer;
+  }
+  .menu-toggle:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+  .menu-toggle__icon { position: relative; width: 1.1rem; height: 0.75rem; }
+  .menu-toggle__icon i {
+    position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: currentColor;
+    transition: transform 240ms var(--sc-ease-out), top 240ms var(--sc-ease-out);
+  }
+  .menu-toggle__icon i:first-child { top: 0.1rem; }
+  .menu-toggle__icon i:last-child { top: 0.55rem; }
+  .is-menu-open .menu-toggle__icon i:first-child { top: 0.325rem; transform: rotate(45deg); }
+  .is-menu-open .menu-toggle__icon i:last-child { top: 0.325rem; transform: rotate(-45deg); }
+  .menu {
+    position: absolute; left: 0; right: 0; top: 100%; z-index: 2;
+    max-height: calc(100svh - var(--chrome-h)); overflow-y: auto; overscroll-behavior: contain;
+    padding: var(--sc-2) var(--sc-gutter) calc(var(--sc-6) + env(safe-area-inset-bottom));
+    background: var(--sc-surface); border-bottom: 1px solid var(--sc-hairline);
+    box-shadow: 0 18px 32px -18px rgb(20 24 28 / 0.35);
+    visibility: hidden; opacity: 0; transform: translateY(-0.5rem);
+    transition: opacity 260ms var(--sc-ease-out), transform 260ms var(--sc-ease-out), visibility 0s linear 260ms;
+  }
+  .is-menu-open .menu { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  .menu__links a {
+    display: flex; align-items: center; gap: var(--sc-4); justify-content: space-between;
+    padding-block: var(--sc-4); border-bottom: 1px solid var(--sc-hairline); text-decoration: none;
+  }
+  .menu__links b { display: block; font-family: var(--sc-font-display); font-weight: 650; font-size: 1.45rem; letter-spacing: -0.015em; }
+  .menu__links small { display: block; margin-top: 0.15rem; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+  .menu__links svg { width: 1.25rem; height: 1.25rem; flex: none; color: var(--sc-accent); }
+  .menu__act { display: grid; gap: var(--sc-3); justify-items: center; margin-top: var(--sc-5); }
+  .menu__act .cta { width: 100%; justify-content: space-between; }
+  .menu__tel { padding-block: var(--sc-2); }
+  .menu__addr { font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+  .menu-scrim {
+    position: fixed; inset: 0; z-index: -1; background: rgb(20 24 28 / 0.38);
+    opacity: 0; visibility: hidden; transition: opacity 260ms var(--sc-ease-out), visibility 0s linear 260ms;
+  }
+  .is-menu-open .menu-scrim { opacity: 1; visibility: visible; transition-delay: 0s; }
   .mark { display: inline-flex; align-items: center; gap: var(--sc-3); text-decoration: none; margin-right: auto; }
   .mark svg { width: 1.35rem; height: auto; flex: none; }
   .mark b { font-family: var(--sc-font-display); font-weight: 650; font-size: 1.08rem; letter-spacing: -0.01em; white-space: nowrap; }
@@ -390,6 +437,7 @@
   /* ------------------------------------------------------------- phones -- */
   @media (max-width: 1100px) {
     .index { display: none; }
+    .menu-toggle { display: inline-flex; }
   }
   @media (max-aspect-ratio: 4/5) {
     .scene {
@@ -423,9 +471,7 @@
     :root { --bar-h: 3.75rem; }
     .bar { gap: var(--sc-3); }
     .mark b { font-size: 1rem; }
-    .bar .cta { padding: 0 var(--sc-4) 0 0.35rem; }
-    .bar .cta__chip { width: 1.75rem; height: 1.75rem; }
-    .bar .cta__go { display: none; }
+    .bar .cta { display: none; }
     .bar .tel { display: none; }
     .mark small { display: none; }
     .rail { padding-top: calc(var(--chrome-h) + 1rem); }
@@ -510,7 +556,24 @@
     </nav>
     <a class="tel" href="tel:+302102441892">210 244 1892</a>
     <a class="cta" href="#prosfora"><span class="cta__chip" aria-hidden="true"></span>Ζητήστε προσφορά<span class="cta__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+      <span class="menu-toggle__label" data-menu-label>Μενού</span>
+      <span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
   </div>
+  <div class="menu" id="menu" inert data-menu>
+    <nav class="menu__links" aria-label="Ενότητες">
+      <a href="#seires"><span><b>Σειρές</b><small>Ανοιγόμενα, συρόμενα, παντζούρια, πέργκολες, σίτες</small></span><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#erga"><span><b>Έργα</b><small>Φωτογραφίες από τις δουλειές μας</small></span><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#topothetisi"><span><b>Τοποθέτηση</b><small>Πώς τοποθετούμε</small></span><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+    <div class="menu__act">
+      <a class="cta" href="#prosfora"><span class="cta__chip" aria-hidden="true"></span>Ζητήστε προσφορά<span class="cta__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a class="menu__tel tel" href="tel:+302102441892">Καλέστε 210 244 1892</a>
+      <p class="menu__addr">Αγαμέμνονος 41, Αχαρνές Αττικής</p>
+    </div>
+  </div>
+  <div class="menu-scrim" data-menu-close></div>
 </header>
 
 <main>
@@ -639,7 +702,7 @@
     <div class="sc-wrap">
       <div class="proof__head" data-sc-in>
         <h2 class="sc-display sc-display--lg">Από τις δουλειές μας</h2>
-        <p>Φωτογραφίες από το αρχείο της παλιάς μας ιστοσελίδας. Οι περιγραφές είναι προσωρινές.</p>
+        <p>Φωτογραφίες από το αρχείο της παλιάς ιστοσελίδας. Οι περιγραφές είναι προσωρινές.</p>
       </div>
       <figure class="lead-photo" data-sc-reveal="left" data-sc-reveal-at="0.1 0.42">
         <img src="assets/work/hd/DSC00536-1140x400.webp" width="1140" height="400" alt="Πέργκολα αλουμινίου με σταθερές περσίδες σε υπαίθριο χώρο">
@@ -924,6 +987,50 @@
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+
+  // ---- the menu -------------------------------------------------------------
+  var chrome = document.querySelector('.chrome');
+  var menu = document.querySelector('[data-menu]');
+  var menuToggle = document.querySelector('[data-menu-toggle]');
+  var menuLabel = document.querySelector('[data-menu-label]');
+  var menuOpenedAt = 0;
+  function setMenu(open, returnFocus) {
+    chrome.classList.toggle('is-menu-open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuLabel.textContent = open ? 'Κλείσιμο' : 'Μενού';
+    if (open) {
+      menuOpenedAt = scrollY;
+      menu.removeAttribute('inert');
+      menu.querySelector('a').focus({ preventScroll: true });
+      return;
+    }
+    menu.setAttribute('inert', '');
+    if (returnFocus) {
+      menuToggle.focus({ preventScroll: true });
+    }
+  }
+  menuToggle.addEventListener('click', function () {
+    setMenu(!chrome.classList.contains('is-menu-open'), true);
+  });
+  menu.addEventListener('click', function (event) {
+    if (event.target.closest('a')) {
+      setMenu(false, false);
+    }
+  });
+  document.querySelector('[data-menu-close]').addEventListener('click', function () {
+    setMenu(false, true);
+  });
+  addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && chrome.classList.contains('is-menu-open')) {
+      setMenu(false, true);
+    }
+  });
+  // a real scroll closes it; the small jitters of a phone's address bar do not
+  addEventListener('scroll', function () {
+    if (chrome.classList.contains('is-menu-open') && Math.abs(scrollY - menuOpenedAt) > 48) {
+      setMenu(false, false);
+    }
+  }, { passive: true });
 
   // ---- the scroll hint: shown when someone stops inside a pinned act that has more to give
   var hint = document.querySelector('[data-hint]');
