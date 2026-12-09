@@ -50,6 +50,7 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .strip span { overflow: hidden; text-overflow: ellipsis; }
+  .strip__short { display: none; }
   .bar {
     height: var(--bar-h);
     display: flex; align-items: center; gap: var(--sc-6);
@@ -98,6 +99,32 @@
   .bar .cta { min-height: 2.75rem; gap: var(--sc-2); padding: 0 0.3rem 0 0.35rem; font-size: var(--sc-t-sm); box-shadow: var(--sc-e1); }
   .bar .cta__chip { width: 2rem; height: 2rem; }
   .bar .cta__go { width: 2.1rem; height: 2.1rem; margin-left: var(--sc-1); }
+
+  /* the scroll hint: only shown when someone stops where the page still has more to show */
+  .hint {
+    position: fixed; z-index: var(--sc-z-chrome); left: 50%; bottom: calc(1.75rem + env(safe-area-inset-bottom));
+    display: inline-flex; align-items: center; gap: var(--sc-3); padding: 0.6rem 1.05rem 0.6rem 0.85rem;
+    background: rgb(20 24 28 / 0.8); color: #F3F4F2; border-radius: var(--sc-r-pill);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    box-shadow: 0 8px 20px -8px rgb(0 0 0 / 0.4);
+    font-size: var(--sc-t-sm); font-weight: 550; white-space: nowrap; pointer-events: none;
+    opacity: 0; transform: translate(-50%, 8px);
+    transition: opacity 420ms var(--sc-ease-out), transform 420ms var(--sc-ease-out);
+  }
+  .hint.is-on { opacity: 1; transform: translate(-50%, 0); }
+  .hint__icon { display: none; width: 1.45rem; height: 1.1rem; }
+  .hint__icon svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .hint[data-kind="door"] .hint__icon--door,
+  .hint[data-kind="next"] .hint__icon--next,
+  .hint[data-kind="side"] .hint__icon--side { display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hint__sash { animation: hint-slide 2.6s ease-in-out infinite; }
+    .hint__icon--next svg { animation: hint-next 1.6s ease-in-out infinite; }
+    .hint__icon--side svg { animation: hint-side 1.6s ease-in-out infinite; }
+  }
+  @keyframes hint-slide { 0%, 15% { transform: translateX(0); } 50%, 65% { transform: translateX(10.5px); } 100% { transform: translateX(0); } }
+  @keyframes hint-next { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(2px); } }
+  @keyframes hint-side { 0%, 100% { transform: translateX(-2px); } 50% { transform: translateX(2px); } }
 
   /* ------------------------------------------------------------------ hero */
   .hero .sc-stage {
@@ -381,6 +408,8 @@
     .plate--label p:last-child { display: none; }
     .hero-cta { top: auto; bottom: calc(1.25rem + env(safe-area-inset-bottom)); left: var(--sc-gutter); right: var(--sc-gutter); }
     .hero-cta .cta { flex: 1; justify-content: space-between; }
+    .hint[data-pos="above-cta"] { bottom: calc(1.25rem + 3.25rem + 0.9rem + env(safe-area-inset-bottom)); }
+    .hint[data-pos="top"] { top: calc(var(--chrome-h) + 0.9rem); bottom: auto; }
     .plate--swatch { top: auto; bottom: calc(1rem + env(safe-area-inset-bottom)); left: var(--sc-gutter); right: var(--sc-gutter); width: auto; padding: var(--sc-4); }
     .plate--swatch h2 { font-size: var(--sc-t-lg); margin-top: var(--sc-1); }
     .plate--swatch p { display: none; }
@@ -400,6 +429,11 @@
     .bar .tel { display: none; }
     .mark small { display: none; }
     .rail { padding-top: calc(var(--chrome-h) + 1rem); }
+    .strip__long { display: none; }
+    .strip__short { display: inline; }
+    /* the archive panoramas are slivers at phone width: crop them taller */
+    .lead-photo img { aspect-ratio: 4 / 3; object-fit: cover; }
+    .work--wide img { aspect-ratio: 16 / 10; object-fit: cover; }
     .rail__lead, .rail__end { width: 78vw; }
     .item { width: 72vw; }
     .item p:last-child { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
@@ -463,7 +497,7 @@
 <div class="sc-grain" aria-hidden="true"></div>
 
 <header class="chrome">
-  <p class="strip"><span>Δοκιμαστική σελίδα. Κείμενα και φωτογραφίες από την παλιά ιστοσελίδα, προς επιβεβαίωση.</span></p>
+  <p class="strip"><span class="strip__long">Δοκιμαστική σελίδα. Κείμενα και φωτογραφίες από την παλιά ιστοσελίδα, προς επιβεβαίωση.</span><span class="strip__short">Δοκιμαστική σελίδα · προς επιβεβαίωση</span></p>
   <div class="bar">
     <a class="mark" href="#koufoma" aria-label="Status Systems, αρχή σελίδας">
       <svg viewBox="0 0 40 56" aria-hidden="true"><rect x="3" y="3" width="34" height="50" fill="none" stroke="#0976BC" stroke-width="5"/><rect x="10" y="11" width="20" height="4" fill="#0976BC"/><rect x="10" y="19" width="20" height="4" fill="#0976BC"/><rect x="10" y="27" width="20" height="4" fill="#0976BC"/><rect x="10" y="35" width="4" height="12" fill="#0976BC"/><rect x="18" y="35" width="4" height="12" fill="#0976BC"/><rect x="26" y="35" width="4" height="12" fill="#0976BC"/></svg>
@@ -713,6 +747,13 @@
 
 </main>
 
+<div class="hint" data-hint aria-hidden="true">
+  <span class="hint__icon hint__icon--door"><svg viewBox="0 0 28 20"><rect x="1" y="1" width="26" height="18" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="3.5" width="10.5" height="13" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><rect class="hint__sash" x="3.5" y="3.5" width="10.5" height="13" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.5"/></svg></span>
+  <span class="hint__icon hint__icon--next"><svg viewBox="0 0 20 20"><path d="M10 3.5v12M5.5 11l4.5 4.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span class="hint__icon hint__icon--side"><svg viewBox="0 0 20 20"><path d="M3.5 10h12M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span data-hint-text></span>
+</div>
+
 <script src="scrollcraft.js"></script>
 <script>ScrollCraft.mount(document.body);</script>
 <script>
@@ -883,6 +924,64 @@
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+
+  // ---- the scroll hint: shown when someone stops inside a pinned act that has more to give
+  var hint = document.querySelector('[data-hint]');
+  var hintText = hint.querySelector('[data-hint-text]');
+  var range = document.getElementById('seires');
+  var HINTS = {
+    door: 'Κάντε κύλιση για να ανοίξει η πόρτα',
+    next: 'Συνεχίστε την κύλιση',
+    side: 'Κάντε κύλιση για όλες τις σειρές'
+  };
+  var lastMove = performance.now();
+  var idleFor = 1400;
+  function noteMove() {
+    lastMove = performance.now();
+    hint.classList.remove('is-on');
+  }
+  addEventListener('scroll', noteMove, { passive: true });
+  addEventListener('pointerdown', noteMove, { passive: true });
+  addEventListener('keydown', noteMove);
+  function isPinned(el) {
+    var r = el.getBoundingClientRect();
+    return r.top <= 1 && r.bottom >= innerHeight - 1;
+  }
+  function progressOf(el) {
+    return parseFloat(el.style.getPropertyValue('--sc-p')) || 0;
+  }
+  setInterval(function () {
+    if (document.hidden || performance.now() - lastMove < idleFor) {
+      return;
+    }
+    var kind = null;
+    var pos = 'low';
+    if (isPinned(hero)) {
+      var heroP = progressOf(hero);
+      if (heroP < 0.1) {
+        kind = 'door';
+        pos = 'above-cta';
+      } else if (heroP < 0.9) {
+        kind = 'next';
+        // on a phone the colour plate takes the bottom once the door is open
+        pos = heroP < 0.5 ? 'above-cta' : 'top';
+      }
+    } else if (isPinned(range) && progressOf(range) < 0.9) {
+      kind = 'side';
+    }
+    if (!kind) {
+      hint.classList.remove('is-on');
+      return;
+    }
+    if (hint.dataset.kind !== kind) {
+      hint.dataset.kind = kind;
+      hintText.textContent = HINTS[kind];
+    }
+    hint.dataset.pos = pos;
+    hint.classList.add('is-on');
+    // the first hint comes quickly, later ones only after a real pause
+    idleFor = 2600;
+  }, 250);
 
   // ---- the inquiry: honest about being a demo -------------------------------
   var form = document.querySelector('.inquiry');
