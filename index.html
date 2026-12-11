@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Status Systems · Κουφώματα αλουμινίου στις Αχαρνές</title>
-<meta name="description" content="Status Systems, Ελευθέριος Μπαμπανιώτης. Κατασκευή και τοποθέτηση κουφωμάτων αλουμινίου στις Αχαρνές Αττικής. Τηλέφωνο 210 244 1892.">
+<meta name="description" content="Status Systems, Ελευθέριος Μπαμπανιώτης. Κατασκευή και τοποθέτηση κουφωμάτων αλουμινίου από το 1999, στις Αχαρνές Αττικής και σε όλη την Ελλάδα. Τηλέφωνο 697 201 2573.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 56'><rect x='3' y='3' width='34' height='50' fill='none' stroke='%230976BC' stroke-width='5'/><rect x='10' y='11' width='20' height='4' fill='%230976BC'/><rect x='10' y='19' width='20' height='4' fill='%230976BC'/><rect x='10' y='27' width='20' height='4' fill='%230976BC'/><rect x='10' y='35' width='4' height='12' fill='%230976BC'/><rect x='18' y='35' width='4' height='12' fill='%230976BC'/><rect x='26' y='35' width='4' height='12' fill='%230976BC'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -99,6 +99,8 @@
   .menu__act { display: grid; gap: var(--sc-3); justify-items: center; margin-top: var(--sc-5); }
   .menu__act .cta { width: 100%; justify-content: space-between; }
   .menu__tel { padding-block: var(--sc-2); }
+  .menu__more { font-size: var(--sc-t-sm); }
+  .menu__more a { text-decoration: underline; text-decoration-color: var(--sc-hairline-strong); text-underline-offset: 0.2em; }
   .menu__addr { font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
   .menu-scrim {
     position: fixed; inset: 0; z-index: -1; background: rgb(20 24 28 / 0.38);
@@ -349,7 +351,7 @@
   .rail__end p { margin-top: var(--sc-4); font-size: var(--sc-t-sm); color: var(--sc-ink); max-width: 34ch; }
   @media (prefers-reduced-motion: no-preference) {
     .range .item, .range .rail__end {
-      --arrive: clamp(0, calc(var(--sc-p) * 7.5 - var(--i) + 1.7), 1);
+      --arrive: clamp(0, calc(var(--sc-p) * 10.5 - var(--i) + 1.7), 1);
       opacity: calc(0.55 + 0.45 * var(--arrive));
       translate: 0 calc((1 - var(--arrive)) * 18px);
     }
@@ -359,8 +361,16 @@
   .proof { padding-top: calc(var(--sc-section) * 0.7); }
   .proof__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sc-6); align-items: end; margin-bottom: var(--sc-8); }
   .proof__head p { color: var(--sc-ink-soft); max-width: 40ch; justify-self: end; }
-  .lead-photo { margin-inline: auto; max-width: 1140px; }
-  .lead-photo img, .work img { display: block; width: 100%; height: auto; border-radius: var(--sc-r-sm); }
+  .lead-pair { margin-inline: auto; max-width: 56rem; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sc-3); }
+  .shot { position: relative; }
+  .shot img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--sc-r-sm); }
+  .shot__tag {
+    position: absolute; left: var(--sc-3); top: var(--sc-3);
+    padding: 0.3rem 0.7rem; border-radius: 999px;
+    background: rgb(20 24 28 / 0.78); color: #fff;
+    font-size: var(--sc-t-xs); font-weight: 600; letter-spacing: 0.04em;
+  }
   .cap { display: flex; flex-wrap: wrap; gap: var(--sc-1) var(--sc-4); align-items: baseline; margin-top: var(--sc-3); font-size: var(--sc-t-sm); }
   .cap b { font-weight: 600; }
   .cap span { color: var(--sc-ink-soft); }
@@ -368,19 +378,16 @@
     display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--sc-7) var(--sc-5);
     max-width: 1140px; margin: var(--sc-8) auto 0;
   }
-  .work--wide { grid-column: span 8; }
-  .work--wide img { aspect-ratio: 1140 / 400; object-fit: cover; }
-  .work--tall { grid-column: span 4; }
-  .work--tall img, .work--sq img { aspect-ratio: 1; object-fit: cover; }
-  .work--tall img { height: auto; }
-  .work--sq { grid-column: span 3; }
-  .works__note { grid-column: 1 / -1; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+  .work--pair { grid-column: span 6; }
+  .work--pair .pair { gap: var(--sc-5); }
+  .work--one { grid-column: span 3; }
 
   /* ---------------------------------------------------------------- method */
   .method { padding-block: calc(var(--sc-section) * 0.85); }
   .method .sc-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--sc-8); align-items: start; }
   .method__head { position: sticky; top: calc(var(--chrome-h) + 2rem); }
   .method__head p { margin-top: var(--sc-5); color: var(--sc-ink-soft); max-width: 34ch; }
+  .method__head p + p { margin-top: var(--sc-4); color: var(--sc-ink); }
   .spec { border-top: 1px solid var(--sc-ink); }
   .spec > div { display: grid; grid-template-columns: 11rem 1fr; gap: var(--sc-5); padding-block: var(--sc-5); border-bottom: 1px solid var(--sc-hairline-strong); }
   .spec dt { font-weight: 650; }
@@ -396,6 +403,8 @@
   .close__say h2 { margin-bottom: var(--sc-5); }
   .close__say p { color: var(--sc-ink); max-width: 32ch; }
   .bigtel { display: inline-block; margin-top: var(--sc-6); font-family: var(--sc-font-display); font-size: var(--sc-t-2xl); font-weight: 650; letter-spacing: var(--sc-track-snug); }
+  .close__more { margin-top: var(--sc-2); }
+  .close__more a { text-decoration: underline; text-decoration-color: var(--sc-hairline-strong); text-underline-offset: 0.2em; }
   .close__say address { font-style: normal; margin-top: var(--sc-3); color: var(--sc-ink-soft); }
   .inquiry { position: relative; padding: var(--sc-6); }
   .inquiry .plate-row { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--sc-4); align-items: start; padding-block: var(--sc-4); border-bottom: 1px solid var(--sc-hairline); }
@@ -477,24 +486,21 @@
     .rail { padding-top: calc(var(--chrome-h) + 1rem); }
     .strip__long { display: none; }
     .strip__short { display: inline; }
-    /* the archive panoramas are slivers at phone width: crop them taller */
-    .lead-photo img { aspect-ratio: 4 / 3; object-fit: cover; }
-    .work--wide img { aspect-ratio: 16 / 10; object-fit: cover; }
     .rail__lead, .rail__end { width: 78vw; }
     .item { width: 72vw; }
     .item p:last-child { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
     .proof__head { grid-template-columns: 1fr; margin-bottom: var(--sc-6); }
     .proof__head p { justify-self: start; }
     .works { gap: var(--sc-6) var(--sc-3); }
-    .work--wide { grid-column: 1 / -1; }
-    .work--tall { grid-column: 1 / -1; }
-    .work--sq { grid-column: span 6; }
+    .pair { gap: var(--sc-2); }
+    .work--pair { grid-column: 1 / -1; }
+    .work--one { grid-column: span 6; }
     .method .sc-wrap { grid-template-columns: 1fr; gap: var(--sc-6); }
     .method__head { position: static; }
     .spec > div { grid-template-columns: 1fr; gap: var(--sc-1); }
     .close__inner { grid-template-columns: minmax(0, 1fr); gap: var(--sc-4); align-content: start; padding-top: calc(var(--chrome-h) + 1rem); }
     .close__say h2 { font-size: var(--sc-t-2xl); margin-bottom: var(--sc-2); }
-    .close__say .bigtel, .close__say address { display: none; }
+    .close__say .bigtel, .close__say address, .close__say .close__more { display: none; }
     .inquiry { padding: var(--sc-4); }
     .inquiry .plate-row { grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--sc-2) var(--sc-3); padding-block: var(--sc-3); }
     .inquiry .plate-row > .label { min-height: 2.6rem; }
@@ -512,7 +518,7 @@
     .inquiry__send { justify-content: center; }
     .inquiry__send .cta--send { flex: 1 1 100%; justify-content: space-between; }
     .foot { padding-block: var(--sc-3); }
-    .foot .foot__demo { display: none; }
+    .foot .foot__demo, .foot .foot__long { display: none; }
   }
   @media (max-width: 400px) {
     .chip span { padding: 0 var(--sc-2); }
@@ -525,6 +531,14 @@
     .field input { min-height: 2.4rem; }
     .inquiry__send { margin-top: var(--sc-3); }
     .cta--send { min-height: 2.9rem; }
+    /* nine systems wrap to four rows here: keep them on one line that swipes */
+    .inquiry .chips {
+      flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity;
+      margin-inline: calc(-1 * var(--sc-4)); padding-inline: var(--sc-4); scroll-padding-inline: var(--sc-4);
+      mask-image: linear-gradient(90deg, transparent, #000 var(--sc-4), #000 calc(100% - 2.5rem), transparent);
+    }
+    .inquiry .chips::-webkit-scrollbar { display: none; }
+    .inquiry .chip { flex: none; scroll-snap-align: start; }
     /* once the demo message shows, it carries the phone number: make room for it */
     .close:has([data-status]:not(:empty)) .close__say,
     .inquiry:has([data-status]:not(:empty)) .inquiry__send .tel { display: none; }
@@ -543,7 +557,7 @@
 <div class="sc-grain" aria-hidden="true"></div>
 
 <header class="chrome">
-  <p class="strip"><span class="strip__long">Δοκιμαστική σελίδα. Κείμενα και φωτογραφίες από την παλιά ιστοσελίδα, προς επιβεβαίωση.</span><span class="strip__short">Δοκιμαστική σελίδα · προς επιβεβαίωση</span></p>
+  <p class="strip"><span class="strip__long">Δοκιμαστική σελίδα. Τα κείμενα είναι προσχέδιο, προς επιβεβαίωση.</span><span class="strip__short">Δοκιμαστική σελίδα · προς επιβεβαίωση</span></p>
   <div class="bar">
     <a class="mark" href="#koufoma" aria-label="Status Systems, αρχή σελίδας">
       <svg viewBox="0 0 40 56" aria-hidden="true"><rect x="3" y="3" width="34" height="50" fill="none" stroke="#0976BC" stroke-width="5"/><rect x="10" y="11" width="20" height="4" fill="#0976BC"/><rect x="10" y="19" width="20" height="4" fill="#0976BC"/><rect x="10" y="27" width="20" height="4" fill="#0976BC"/><rect x="10" y="35" width="4" height="12" fill="#0976BC"/><rect x="18" y="35" width="4" height="12" fill="#0976BC"/><rect x="26" y="35" width="4" height="12" fill="#0976BC"/></svg>
@@ -552,9 +566,9 @@
     <nav class="index" aria-label="Ευρετήριο">
       <a href="#seires">Σειρές</a>
       <a href="#erga">Έργα</a>
-      <a href="#topothetisi">Τοποθέτηση</a>
+      <a href="#topothetisi">Πώς δουλεύουμε</a>
     </nav>
-    <a class="tel" href="tel:+302102441892">210 244 1892</a>
+    <a class="tel" href="tel:+306972012573">697 201 2573</a>
     <a class="cta" href="#prosfora"><span class="cta__chip" aria-hidden="true"></span>Ζητήστε προσφορά<span class="cta__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
       <span class="menu-toggle__label" data-menu-label>Μενού</span>
@@ -563,13 +577,14 @@
   </div>
   <div class="menu" id="menu" inert data-menu>
     <nav class="menu__links" aria-label="Ενότητες">
-      <a href="#seires"><span><b>Σειρές</b><small>Ανοιγόμενα, συρόμενα, παντζούρια, πέργκολες, σίτες</small></span><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#seires"><span><b>Σειρές</b><small>Κουφώματα, πόρτες, ρολά, κάγκελα, βιτρίνες, σίτες</small></span><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a href="#erga"><span><b>Έργα</b><small>Φωτογραφίες από τις δουλειές μας</small></span><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a href="#topothetisi"><span><b>Τοποθέτηση</b><small>Πώς τοποθετούμε</small></span><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#topothetisi"><span><b>Πώς δουλεύουμε</b><small>Χρόνοι, εγγύηση, τοποθέτηση, συντήρηση</small></span><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </nav>
     <div class="menu__act">
       <a class="cta" href="#prosfora"><span class="cta__chip" aria-hidden="true"></span>Ζητήστε προσφορά<span class="cta__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      <a class="menu__tel tel" href="tel:+302102441892">Καλέστε 210 244 1892</a>
+      <a class="menu__tel tel" href="tel:+306972012573">Καλέστε 697 201 2573</a>
+      <p class="menu__more"><a href="tel:+302102441892">210 244 1892</a> · <a href="mailto:statusystems@gmail.com">statusystems@gmail.com</a></p>
       <p class="menu__addr">Αγαμέμνονος 41, Αχαρνές Αττικής</p>
     </div>
   </div>
@@ -611,11 +626,11 @@
       <div class="plate plate--label" data-sc-cue="0 0.5 0">
         <p class="label">Κουφώματα αλουμινίου · Αχαρνές</p>
         <h1 class="sc-display">Status Systems</h1>
-        <p>Κατασκευάζουμε και τοποθετούμε κουφώματα αλουμινίου, για νέα σπίτια και για αντικατάσταση παλιών.</p>
+        <p>Κατασκευάζουμε και τοποθετούμε κουφώματα αλουμινίου από το 1999, για ιδιώτες, εργολάβους και επιχειρήσεις σε όλη την Ελλάδα.</p>
       </div>
       <div class="hero-cta" data-sc-cue="0 0.5 0">
         <a class="cta" href="#prosfora"><span class="cta__chip" aria-hidden="true"></span>Ζητήστε προσφορά<span class="cta__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        <a class="tel" href="tel:+302102441892"><svg class="tel__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.3 4.1-1.9 1.3a12 12 0 0 0 6.5 6.5l1.3-1.9 4.1 1.3v2.6a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="tel__num">210 244 1892</span></a>
+        <a class="tel" href="tel:+306972012573"><svg class="tel__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.3 4.1-1.9 1.3a12 12 0 0 0 6.5 6.5l1.3-1.9 4.1 1.3v2.6a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="tel__num">697 201 2573</span></a>
       </div>
 
       <div class="plate plate--swatch" data-sc-cue="0.54 1 0.12 0.06">
@@ -629,12 +644,13 @@
   </section>
 
   <!-- 2 · Range: the systems travel sideways, each drawn in the chosen colour -->
-  <section id="seires" class="range" data-sc-act="pan" data-sc-span="2.9" data-sc-drift="#EEF1F1">
+  <section id="seires" class="range" data-sc-act="pan" data-sc-span="3.3" data-sc-drift="#EEF1F1">
     <div data-sc-stage>
       <div class="rail" data-sc-pan="0.04">
         <div class="rail__lead">
           <h2 class="sc-display sc-display--md">Τι φτιάχνουμε</h2>
           <p>Τα παλιά κουφώματα χάνουν ενέργεια. Τα συστήματά μας είναι σχεδιασμένα και για αντικατάσταση, καλύπτουν τον Κ.ΕΝ.Α.Κ. και μονώνουν θερμικά.</p>
+          <p>Δουλεύουμε κυρίως με συστήματα Europa και, κατά παραγγελία, με οποιοδήποτε άλλο σύστημα.</p>
           <p>Ασφάλεια, ηχομόνωση, αντοχή, ελάχιστη συντήρηση.</p>
         </div>
 
@@ -659,26 +675,36 @@
         </article>
 
         <article class="item" style="--i: 3">
+          <div class="sheet" data-sc-tilt="5" data-product="entrance">
+            <img src="assets/range/entrance-anthra.webp" width="800" height="1000" alt="Πόρτα εισόδου αλουμινίου" loading="lazy" decoding="async" data-colour="anthra">
+          </div>
+          <p class="illus">Ενδεικτική απεικόνιση</p>
+          <h3>Πόρτες εισόδου</h3>
+          <p class="label">Και πόρτες ασφαλείας</p>
+          <p>Για σπίτια και επιχειρήσεις.</p>
+        </article>
+
+        <article class="item" style="--i: 4">
+          <div class="sheet" data-sc-tilt="5" data-product="roller">
+            <img src="assets/range/roller-anthra.webp" width="800" height="1000" alt="Παράθυρο αλουμινίου με ρολό" loading="lazy" decoding="async" data-colour="anthra">
+          </div>
+          <p class="illus">Ενδεικτική απεικόνιση</p>
+          <h3>Ρολά</h3>
+          <p class="label">Κατασκευή και τοποθέτηση</p>
+          <p>Ρολά αλουμινίου για παράθυρα και μπαλκονόπορτες.</p>
+        </article>
+
+        <article class="item" style="--i: 5">
           <div class="sheet" data-sc-tilt="5" data-product="shutters">
             <img src="assets/range/shutters-anthra.webp" width="800" height="1000" alt="Δίφυλλα παντζούρια αλουμινίου με περσίδες" loading="lazy" decoding="async" data-colour="anthra">
           </div>
           <p class="illus">Ενδεικτική απεικόνιση</p>
           <h3>Παντζούρια</h3>
           <p class="label">Ανοιγόμενα, με περσίδες</p>
-          <p>Όπως στις φωτογραφίες από τις δουλειές μας. <span class="tbc">Προς επιβεβαίωση</span></p>
+          <p>Με σταθερές περσίδες. <span class="tbc">Προς επιβεβαίωση</span></p>
         </article>
 
-        <article class="item" style="--i: 4">
-          <div class="sheet" data-sc-tilt="5" data-product="pergola">
-            <img src="assets/range/pergola-anthra.webp" width="800" height="1000" alt="Πέργκολα αλουμινίου με περσίδες" loading="lazy" decoding="async" data-colour="anthra">
-          </div>
-          <p class="illus">Ενδεικτική απεικόνιση</p>
-          <h3>Πέργκολες</h3>
-          <p class="label">Με περσίδες αλουμινίου</p>
-          <p>Σκιά στη βεράντα, με περσίδες. <span class="tbc">Προς επιβεβαίωση</span></p>
-        </article>
-
-        <article class="item" style="--i: 5">
+        <article class="item" style="--i: 6">
           <div class="sheet" data-sc-tilt="5" data-product="screen">
             <img src="assets/range/screen-anthra.webp" width="800" height="1000" alt="Σίτα ρολό αλουμινίου" loading="lazy" decoding="async" data-colour="anthra">
           </div>
@@ -688,7 +714,27 @@
           <p>Σίτες και εξαρτήματα για τα κουφώματά σας.</p>
         </article>
 
-        <div class="rail__end" style="--i: 6">
+        <article class="item" style="--i: 7">
+          <div class="sheet" data-sc-tilt="5" data-product="railing">
+            <img src="assets/range/railing-anthra.webp" width="800" height="1000" alt="Κάγκελο μπαλκονιού αλουμινίου" loading="lazy" decoding="async" data-colour="anthra">
+          </div>
+          <p class="illus">Ενδεικτική απεικόνιση</p>
+          <h3>Κάγκελα</h3>
+          <p class="label">Για μπαλκόνια και βεράντες</p>
+          <p>Στο χρώμα που θα διαλέξετε, όπως και τα κουφώματα.</p>
+        </article>
+
+        <article class="item" style="--i: 8">
+          <div class="sheet" data-sc-tilt="5" data-product="shopfront">
+            <img src="assets/range/shopfront-anthra.webp" width="800" height="1000" alt="Βιτρίνα καταστήματος αλουμινίου" loading="lazy" decoding="async" data-colour="anthra">
+          </div>
+          <p class="illus">Ενδεικτική απεικόνιση</p>
+          <h3>Βιτρίνες</h3>
+          <p class="label">Για καταστήματα</p>
+          <p>Βιτρίνες και είσοδοι για καταστήματα και επιχειρήσεις.</p>
+        </article>
+
+        <div class="rail__end" style="--i: 9">
           <h3>Όλα στο χρώμα που διαλέξατε.</h3>
           <p>RAL ματ και περλέ, μεταλλικά, απομίμηση ξύλου και superdurable.</p>
           <div class="swatches swatches--compact" role="radiogroup" aria-label="Χρώμα αλουμινίου" data-swatches style="margin-top: var(--sc-5)"></div>
@@ -702,36 +748,44 @@
     <div class="sc-wrap">
       <div class="proof__head" data-sc-in>
         <h2 class="sc-display sc-display--lg">Από τις δουλειές μας</h2>
-        <p>Φωτογραφίες από το αρχείο της παλιάς ιστοσελίδας. Οι περιγραφές είναι προσωρινές.</p>
+        <p>Φωτογραφίες από έργα μας, σε κατοικίες και επιχειρήσεις. Οι περιγραφές είναι προσωρινές.</p>
       </div>
-      <figure class="lead-photo" data-sc-reveal="left" data-sc-reveal-at="0.1 0.42">
-        <img src="assets/work/hd/DSC00536-1140x400.webp" width="1140" height="400" alt="Πέργκολα αλουμινίου με σταθερές περσίδες σε υπαίθριο χώρο">
-        <figcaption class="cap"><b>Πέργκολα</b><span>Περσίδες αλουμινίου</span><span>Αρχείο 2016</span></figcaption>
+      <figure class="lead-pair">
+        <div class="pair">
+          <div class="shot"><img src="assets/work/client/entrance-before.webp" width="765" height="1020" alt="Ο σκελετός της εισόδου στο εργαστήριο" loading="lazy"><span class="shot__tag">Πριν</span></div>
+          <div class="shot" data-sc-reveal="left" data-sc-reveal-at="0.12 0.4"><img src="assets/work/client/entrance-after.webp" width="765" height="1020" alt="Η είσοδος τοποθετημένη, με επένδυση πέτρας και μεταλλική πόρτα" loading="lazy"><span class="shot__tag">Μετά</span></div>
+        </div>
+        <figcaption class="cap"><b>Είσοδος κατοικίας</b><span>Από το εργαστήριο στην τοποθέτηση</span></figcaption>
       </figure>
       <div class="works" data-sc-in data-sc-stagger="60">
-        <figure class="work work--wide">
-          <img src="assets/work/hd/DSC00724-1140x400.webp" width="1140" height="400" alt="Μεζονέτες με λευκά παντζούρια και μπαλκόνια" loading="lazy">
-          <figcaption class="cap"><b>Μεζονέτες</b><span>Όψη με παντζούρια</span><span>Αρχείο 2016</span></figcaption>
+        <figure class="work work--pair">
+          <div class="pair">
+            <div class="shot"><img src="assets/work/client/window-closed.webp" width="765" height="1020" alt="Δίφυλλο ανοιγόμενο παράθυρο σε ανθρακί, κλειστό" loading="lazy"><span class="shot__tag">Κλειστό</span></div>
+            <div class="shot"><img src="assets/work/client/window-open.webp" width="765" height="1020" alt="Το ίδιο παράθυρο ανοιχτό, με ρολό και πτυσσόμενο κάγκελο ασφαλείας" loading="lazy"><span class="shot__tag">Ανοιχτό</span></div>
+          </div>
+          <figcaption class="cap"><b>Ανοιγόμενο παράθυρο</b><span>Με ρολό και πτυσσόμενο κάγκελο</span></figcaption>
         </figure>
-        <figure class="work work--tall">
-          <img src="assets/work/hd/DSC00739-366x366.webp" width="366" height="366" alt="Καφέ ανοιγόμενα παντζούρια σε κατοικία" loading="lazy">
-          <figcaption class="cap"><b>Παντζούρια</b><span>Καφέ, ανοιγόμενα</span></figcaption>
+        <figure class="work work--one">
+          <div class="shot"><img src="assets/work/client/door.webp" width="765" height="1020" alt="Πόρτα εισόδου σε απομίμηση ξύλου με τζάμι και διακοσμητικό κάγκελο" loading="lazy"></div>
+          <figcaption class="cap"><b>Πόρτα εισόδου</b><span>Εφέ ξύλου</span></figcaption>
         </figure>
-        <figure class="work work--sq">
-          <img src="assets/work/hd/DSC00731-366x366.webp" width="366" height="366" alt="Λευκή κατοικία με παντζούρια" loading="lazy">
-          <figcaption class="cap"><b>Κατοικία</b><span>Όψη</span></figcaption>
+        <figure class="work work--one">
+          <div class="shot"><img src="assets/work/client/hopper.webp" width="765" height="1020" alt="Μεγάλο ανακλινόμενο παράθυρο σε μαύρο, ανοιχτό" loading="lazy"></div>
+          <figcaption class="cap"><b>Ανακλινόμενο παράθυρο</b></figcaption>
         </figure>
-        <figure class="work work--sq">
-          <img src="assets/work/hd/DSC00737-366x366.webp" width="366" height="366" alt="Πολυκατοικία με μπαλκόνια" loading="lazy">
-          <figcaption class="cap"><b>Πολυκατοικία</b><span>Όψη</span></figcaption>
+        <figure class="work work--pair">
+          <div class="pair">
+            <div class="shot"><img src="assets/work/client/shelter-cafe.webp" width="765" height="1020" alt="Στέγαστρο σε υπαίθριο χώρο καφέ" loading="lazy"></div>
+            <div class="shot"><img src="assets/work/client/shelter-court.webp" width="765" height="1020" alt="Στέγαστρο πάνω από κερκίδα γηπέδου" loading="lazy"></div>
+          </div>
+          <figcaption class="cap"><b>Στέγαστρα</b><span>Σε καφέ και σε κερκίδα γηπέδου</span></figcaption>
         </figure>
-        <figure class="work work--sq">
-          <img src="assets/work/hd/DSC00749-366x366.webp" width="366" height="366" alt="Πολυκατοικία με μπαλκόνια" loading="lazy">
-          <figcaption class="cap"><b>Πολυκατοικία</b><span>Όψη</span></figcaption>
-        </figure>
-        <figure class="work work--sq">
-          <img src="assets/work/hd/DSC00752-366x366.webp" width="366" height="366" alt="Πολυκατοικία με μπαλκόνια" loading="lazy">
-          <figcaption class="cap"><b>Πολυκατοικία</b><span>Όψη</span></figcaption>
+        <figure class="work work--pair">
+          <div class="pair">
+            <div class="shot"><img src="assets/work/client/stair-1.webp" width="765" height="1020" alt="Μεταλλική σκάλα σε εσωτερικό χώρο, κατά την κατασκευή" loading="lazy"></div>
+            <div class="shot"><img src="assets/work/client/stair-2.webp" width="765" height="1020" alt="Η ίδια σκάλα από πάνω, με τα σκαλοπάτια" loading="lazy"></div>
+          </div>
+          <figcaption class="cap"><b>Σκάλα</b><span>Μεταλλική κατασκευή</span></figcaption>
         </figure>
       </div>
     </div>
@@ -741,16 +795,21 @@
   <section id="topothetisi" class="sc-section method" data-sc-act="flow" data-sc-drift="#ECEFEF">
     <div class="sc-wrap">
       <div class="method__head" data-sc-in>
-        <h2 class="sc-display sc-display--lg">Πώς τοποθετούμε</h2>
-        <p>Οι αρχές που τηρούμε σε κάθε τοποθέτηση. Πιστοποιημένος συνεργάτης της Europa. <span class="tbc">Προς επιβεβαίωση</span></p>
+        <h2 class="sc-display sc-display--lg">Πώς δουλεύουμε</h2>
+        <p>Από το 1999, με δικό μας εργαστήριο. Πιστοποιημένος συνεργάτης της Europa.</p>
+        <p>Μόλις παραδοθεί ένα έργο, όλα έχουν τοποθετηθεί σωστά και δεν χρειάζεται άλλη παρέμβαση. Ποιοτική δουλειά σε λογικές τιμές.</p>
       </div>
       <dl class="spec" data-sc-in data-sc-stagger="55">
+        <div><dt>Χρόνος</dt><dd>25 με 30 ημέρες από την επιμέτρηση ως την τοποθέτηση.</dd></div>
+        <div><dt>Εγγύηση</dt><dd>Δύο χρόνια καλής λειτουργίας για τα κουφώματα και τους μηχανισμούς.</dd></div>
         <div><dt>Συνεργεία</dt><dd>Εκπαιδευμένα συνεργεία, με καθαριότητα και προστασία του χώρου σας.</dd></div>
         <div><dt>Στερέωση</dt><dd>Γαλβανιζέ ή ανοξείδωτες βίδες και γαλβανιζέ ψευτόκασες.</dd></div>
         <div><dt>Θερμοδιακοπή</dt><dd>Τα κουφώματα θερμοδιακοπής πατούν σε πλαστικά τακάκια.</dd></div>
         <div><dt>Αρμοί</dt><dd>Γεμίζουν και σφραγίζονται.</dd></div>
         <div><dt>Μεταφορά</dt><dd>Τα κουφώματα μεταφέρονται συσκευασμένα.</dd></div>
-        <div><dt>Παράδοση</dt><dd>Δεσμευόμαστε σε χρόνους παράδοσης και τους τηρούμε.</dd></div>
+        <div><dt>Συντήρηση</dt><dd>Συντηρούμε και υπάρχοντα κουφώματα: κλειδαριές, λάστιχα, ροδάκια, ρύθμιση μηχανισμών.</dd></div>
+        <div><dt>Εργαστήριο</dt><dd>Μπορείτε να το επισκεφθείτε, 7:30 με 15:30.</dd></div>
+        <div><dt>Περιοχές</dt><dd>Αναλαμβάνουμε έργα σε όλη την Ελλάδα.</dd></div>
       </dl>
     </div>
   </section>
@@ -762,8 +821,9 @@
         <div class="close__say">
           <h2 class="sc-display sc-display--lg">Ζητήστε προσφορά</h2>
           <p>Πείτε μας τι χρειάζεστε και θα σας καλέσουμε.</p>
-          <a class="tel bigtel" href="tel:+302102441892">210 244 1892</a>
-          <address>Αγαμέμνονος 41, Αχαρνές Αττικής</address>
+          <a class="tel bigtel" href="tel:+306972012573">697 201 2573</a>
+          <p class="close__more"><a href="tel:+302102441892">210 244 1892</a> · <a href="mailto:statusystems@gmail.com">statusystems@gmail.com</a></p>
+          <address>Αγαμέμνονος 41, Αχαρνές Αττικής<br>Εργαστήριο 7:30 με 15:30</address>
         </div>
         <form class="plate inquiry" novalidate>
           <fieldset>
@@ -772,9 +832,12 @@
               <div class="chips">
                 <label class="chip"><input type="radio" name="system" value="Ανοιγόμενα" checked><span>Ανοιγόμενα</span></label>
                 <label class="chip"><input type="radio" name="system" value="Συρόμενα"><span>Συρόμενα</span></label>
-                <label class="chip"><input type="radio" name="system" value="Παντζούρια"><span>Παντζούρια</span></label>
-                <label class="chip"><input type="radio" name="system" value="Πέργκολα"><span>Πέργκολα</span></label>
+                <label class="chip"><input type="radio" name="system" value="Πόρτα εισόδου"><span>Πόρτα εισόδου</span></label>
+                <label class="chip"><input type="radio" name="system" value="Ρολά"><span>Ρολά</span></label>
+                <label class="chip"><input type="radio" name="system" value="Κάγκελα"><span>Κάγκελα</span></label>
+                <label class="chip"><input type="radio" name="system" value="Βιτρίνα"><span>Βιτρίνα</span></label>
                 <label class="chip"><input type="radio" name="system" value="Σίτες"><span>Σίτες</span></label>
+                <label class="chip"><input type="radio" name="system" value="Συντήρηση"><span>Συντήρηση</span></label>
                 <label class="chip"><input type="radio" name="system" value="Δεν ξέρω ακόμα"><span>Δεν ξέρω ακόμα</span></label>
               </div>
             </div>
@@ -796,13 +859,13 @@
           </div>
           <div class="inquiry__send">
             <button class="cta cta--send" type="submit"><span class="cta__chip" aria-hidden="true"></span>Ζητήστε προσφορά<span class="cta__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-            <a class="tel" href="tel:+302102441892">ή καλέστε 210 244 1892</a>
+            <a class="tel" href="tel:+306972012573">ή καλέστε 697 201 2573</a>
           </div>
           <p class="inquiry__status" role="status" data-status></p>
         </form>
       </div>
       <footer class="foot">
-        <span>STATUS SYSTEMS · Ελευθέριος Μπαμπανιώτης · Αγαμέμνονος 41, Αχαρνές · 210 244 1892</span>
+        <span>STATUS SYSTEMS<span class="foot__long"> · Ελευθέριος Μπαμπανιώτης · Αγαμέμνονος 41, Αχαρνές · 697 201 2573</span> · 210 244 1892 · <a href="mailto:statusystems@gmail.com">statusystems@gmail.com</a></span>
         <span class="foot__demo">Δοκιμαστική σελίδα</span>
       </footer>
     </div>
@@ -1096,7 +1159,7 @@
     event.preventDefault();
     var system = form.querySelector('input[name="system"]:checked').value;
     var status = form.querySelector('[data-status]');
-    status.textContent = 'Δοκιμαστική σελίδα: η φόρμα δεν αποστέλλεται ακόμα. Επιλογή: ' + system + ', ' + current.name + '. Για προσφορά καλέστε στο 210 244 1892.';
+    status.textContent = 'Δοκιμαστική σελίδα: η φόρμα δεν αποστέλλεται ακόμα. Επιλογή: ' + system + ', ' + current.name + '. Για προσφορά καλέστε στο 697 201 2573.';
   });
 })();
 </script>
