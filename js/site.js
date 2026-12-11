@@ -145,8 +145,10 @@
       addEventListener('load', addHeroColours);
     }
 
-    // ---- the hero door, driven off the act's own progress ---------------------
+    // ---- the hero door: it opens by itself once, then the visitor works it --
     var scene = hero.querySelector('.scene');
+    var doorButton = hero.querySelector('[data-door]');
+    var doorLabel = hero.querySelector('[data-door-label]');
     // the buttons sit under the lettering, however many lines it wraps to
     var heroLabel = hero.querySelector('.plate--label');
     new ResizeObserver(function () {
@@ -162,17 +164,54 @@
     function easeInOut(t) {
       return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     }
-    var lastOpen = -1;
-    function frame() {
-      var p = parseFloat(hero.style.getPropertyValue('--sc-p')) || 0;
-      var t = Math.min(Math.max((p - 0.1) / 0.46, 0), 1);
-      var open = easeInOut(t);
-      if (reduce) {
-        open = p > 0.3 ? 1 : 0;
+    var OPEN_MS = 2400;
+    var door = { value: 0, from: 0, to: 0, start: 0, ms: 0 };
+    function setDoor(target, animate) {
+      door.from = door.value;
+      door.to = target;
+      door.start = performance.now();
+      door.ms = animate && !reduce ? OPEN_MS * Math.abs(target - door.value) : 0;
+      var open = target === 1;
+      doorButton.setAttribute('aria-pressed', String(open));
+      doorLabel.textContent = open ? 'Κλείσιμο' : 'Άνοιγμα';
+      doorButton.setAttribute('aria-label', open ? 'Κλείστε τη συρόμενη πόρτα' : 'Ανοίξτε τη συρόμενη πόρτα');
+    }
+    doorButton.addEventListener('click', function () {
+      setDoor(door.to === 1 ? 0 : 1, true);
+    });
+
+    // first visit in this session: let the page settle, then open it slowly; after that it is simply open
+    var opened = false;
+    try {
+      opened = sessionStorage.getItem('ss-door') === '1';
+      sessionStorage.setItem('ss-door', '1');
+    } catch (error) {}
+    if (opened || reduce) {
+      setDoor(1, false);
+    } else {
+      setDoor(0, false);
+      var startOpening = function () {
+        setTimeout(function () {
+          var inView = hero.getBoundingClientRect().bottom > innerHeight * 0.4;
+          if (door.to === 0) {
+            setDoor(1, inView);
+          }
+        }, 700);
+      };
+      if (document.readyState === 'complete') {
+        startOpening();
+      } else {
+        addEventListener('load', startOpening);
       }
-      if (Math.abs(open - lastOpen) > 0.0005) {
-        scene.style.setProperty('--open', open.toFixed(4));
-        lastOpen = open;
+    }
+
+    var lastOpen = -1;
+    function frame(now) {
+      var t = door.ms ? Math.min((now - door.start) / door.ms, 1) : 1;
+      door.value = door.from + (door.to - door.from) * easeInOut(t);
+      if (Math.abs(door.value - lastOpen) > 0.0005) {
+        scene.style.setProperty('--open', door.value.toFixed(4));
+        lastOpen = door.value;
       }
       pointer.x += (pointer.tx - pointer.x) * 0.07;
       pointer.y += (pointer.ty - pointer.y) * 0.07;
@@ -226,66 +265,6 @@
       setMenu(false, false);
     }
   }, { passive: true });
-
-  // ---- the scroll hint: shown when someone stops inside a pinned act that has more to give
-  var hint = document.querySelector('[data-hint]');
-  if (hint) {
-    var hintText = hint.querySelector('[data-hint-text]');
-    var range = document.getElementById('seires');
-    var HINTS = {
-      door: 'Κάντε κύλιση για να ανοίξει η πόρτα',
-      next: 'Συνεχίστε την κύλιση',
-      side: 'Κάντε κύλιση για όλες τις σειρές'
-    };
-    var lastMove = performance.now();
-    var idleFor = 1400;
-    function noteMove() {
-      lastMove = performance.now();
-      hint.classList.remove('is-on');
-    }
-    addEventListener('scroll', noteMove, { passive: true });
-    addEventListener('pointerdown', noteMove, { passive: true });
-    addEventListener('keydown', noteMove);
-    function isPinned(el) {
-      var r = el.getBoundingClientRect();
-      return r.top <= 1 && r.bottom >= innerHeight - 1;
-    }
-    function progressOf(el) {
-      return parseFloat(el.style.getPropertyValue('--sc-p')) || 0;
-    }
-    setInterval(function () {
-      if (document.hidden || performance.now() - lastMove < idleFor) {
-        return;
-      }
-      var kind = null;
-      var pos = 'low';
-      if (isPinned(hero)) {
-        var heroP = progressOf(hero);
-        if (heroP < 0.1) {
-          kind = 'door';
-          pos = 'above-cta';
-        } else if (heroP < 0.9) {
-          kind = 'next';
-          // on a phone the colour plate takes the bottom once the door is open
-          pos = heroP < 0.5 ? 'above-cta' : 'top';
-        }
-      } else if (isPinned(range) && progressOf(range) < 0.9) {
-        kind = 'side';
-      }
-      if (!kind) {
-        hint.classList.remove('is-on');
-        return;
-      }
-      if (hint.dataset.kind !== kind) {
-        hint.dataset.kind = kind;
-        hintText.textContent = HINTS[kind];
-      }
-      hint.dataset.pos = pos;
-      hint.classList.add('is-on');
-      // the first hint comes quickly, later ones only after a real pause
-      idleFor = 2600;
-    }, 250);
-  }
 
   // ---- the inquiry: honest about being a demo -------------------------------
   var form = document.querySelector('.inquiry');

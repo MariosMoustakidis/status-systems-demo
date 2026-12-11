@@ -63,9 +63,9 @@
 
 <main>
 
-  <!-- 1 · Arrival, opening, choice. The peak: the longest span on the page. -->
-  <section id="koufoma" class="hero" data-sc-act="pin" data-sc-span="3.4" data-sc-drift="#F3F4F2">
-    <div data-sc-stage>
+  <!-- 1 · Arrival: the door opens by itself once, the visitor picks the colour -->
+  <section id="koufoma" class="hero" data-sc-act="flow" data-sc-drift="#F3F4F2">
+    <div class="hero__stage">
       <div class="scene" aria-hidden="true">
         <div class="plane plane--far">
           <img class="view" src="assets/view.webp" alt="" width="1600" height="2000" decoding="async">
@@ -93,40 +93,40 @@
         </div>
       </div>
 
-      <div class="plate plate--label" data-sc-cue="0 0.5 0">
+      <div class="plate plate--label">
         <p class="label">Κουφώματα αλουμινίου · Αχαρνές</p>
         <h1 class="sc-display">Status Systems</h1>
         <p>Κατασκευάζουμε και τοποθετούμε κουφώματα αλουμινίου από το 1999, για ιδιώτες, εργολάβους και επιχειρήσεις σε όλη την Ελλάδα.</p>
       </div>
-      <div class="hero-cta" data-sc-cue="0 0.5 0">
+      <div class="hero-cta">
         <a class="cta" href="#prosfora"><span class="cta__chip" aria-hidden="true"></span>Ζητήστε προσφορά<span class="cta__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         <a class="tel" href="tel:+306972012573"><svg class="tel__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.3 4.1-1.9 1.3a12 12 0 0 0 6.5 6.5l1.3-1.9 4.1 1.3v2.6a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="tel__num">697 201 2573</span></a>
       </div>
 
-      <div class="plate plate--swatch" data-sc-cue="0.54 1 0.12 0.06">
-        <p class="label">Χρώμα αλουμινίου</p>
-        <h2>Σε ποιο χρώμα;</h2>
-        <p>Διαλέξτε απόχρωση. Αλλάζει το κούφωμα που μόλις ανοίξατε και κάθε κούφωμα της σελίδας. Οι αποχρώσεις είναι ενδεικτικές.</p>
-        <div class="swatches" role="radiogroup" aria-label="Χρώμα αλουμινίου" data-swatches></div>
-        <p class="plate__now" data-colour-name aria-hidden="true"></p>
+      <div class="plate dock">
+        <div class="dock__colour">
+          <p class="dock__title"><span class="label">Χρώμα αλουμινίου</span> <span class="dock__now" data-colour-name></span></p>
+          <div class="swatches swatches--compact" role="radiogroup" aria-label="Χρώμα αλουμινίου" data-swatches></div>
+        </div>
+        <button class="door-toggle" type="button" data-door aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/><rect class="door-toggle__sash" x="4.5" y="5.5" width="8" height="13" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span data-door-label>Άνοιγμα</span>
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- 2 · Range: the systems travel sideways, each drawn in the chosen colour -->
-
-  <!-- 2 · Range: the products travel sideways, each in the chosen colour -->
-  <section id="seires" class="range" data-sc-act="pan" data-sc-span="3.3" data-sc-drift="#EEF1F1">
-    <div data-sc-stage>
-      <div class="rail" data-sc-pan="0.04">
-        <div class="rail__lead">
-          <h2 class="sc-display sc-display--md">Τι φτιάχνουμε</h2>
-          <p>Τα παλιά κουφώματα χάνουν ενέργεια. Τα συστήματά μας είναι σχεδιασμένα και για αντικατάσταση, καλύπτουν τον Κ.ΕΝ.Α.Κ. και μονώνουν θερμικά.</p>
-          <p>Δουλεύουμε κυρίως με συστήματα Europa και, κατά παραγγελία, με οποιοδήποτε άλλο σύστημα.</p>
-          <p>Ασφάλεια, ηχομόνωση, αντοχή, ελάχιστη συντήρηση.</p>
-        </div>
-
-<article class="item" style="--i: 1">
+  <!-- 2 · Range: every product in the chosen colour; a grid on desktop, a swipe row on phones -->
+  <section id="seires" class="sc-section range" data-sc-act="flow" data-sc-drift="#EEF1F1">
+    <div class="sc-wrap range__head" data-sc-in>
+      <h2 class="sc-display sc-display--md">Τι φτιάχνουμε</h2>
+      <div>
+        <p>Τα παλιά κουφώματα χάνουν ενέργεια. Τα συστήματά μας είναι σχεδιασμένα και για αντικατάσταση, καλύπτουν τον Κ.ΕΝ.Α.Κ. και μονώνουν θερμικά.</p>
+        <p>Δουλεύουμε κυρίως με συστήματα Europa και, κατά παραγγελία, με οποιοδήποτε άλλο σύστημα. Ασφάλεια, ηχομόνωση, αντοχή, ελάχιστη συντήρηση.</p>
+      </div>
+    </div>
+    <div class="rail" data-sc-in data-sc-stagger="60">
+<article class="item">
   <div class="sheet" data-sc-tilt="5" data-product="casement">
     <img src="assets/range/casement-anthra.webp" width="800" height="1000" alt="Δίφυλλο ανοιγόμενο παράθυρο αλουμινίου" loading="lazy" decoding="async" data-colour="anthra">
   </div>
@@ -136,7 +136,7 @@
   <p>Τρεις σειρές λάστιχα και ασφαλής απορροή νερών, σε απλή έκδοση ή με περιμετρικό κλείδωμα. Η PRIMA 8500 είναι η θερμομονωτική έκδοση, με πιστοποιήσεις τυπολογιών από IFT Rosenheim και ΕΚΑΝΑΛ.</p>
 </article>
 
-<article class="item" style="--i: 2">
+<article class="item">
   <div class="sheet" data-sc-tilt="5" data-product="sliding">
     <img src="assets/range/sliding-anthra.webp" width="800" height="1000" alt="Συρόμενη μπαλκονόπορτα αλουμινίου" loading="lazy" decoding="async" data-colour="anthra">
   </div>
@@ -146,7 +146,7 @@
   <p>Συνεργάζονται με τα ανοιγόμενα της ίδιας οικογένειας. <span class="tbc">Προς επιβεβαίωση</span></p>
 </article>
 
-<article class="item" style="--i: 3">
+<article class="item">
   <div class="sheet" data-sc-tilt="5" data-product="entrance">
     <img src="assets/range/entrance-anthra.webp" width="800" height="1000" alt="Πόρτα εισόδου αλουμινίου" loading="lazy" decoding="async" data-colour="anthra">
   </div>
@@ -156,7 +156,7 @@
   <p>Για σπίτια και επιχειρήσεις.</p>
 </article>
 
-<article class="item" style="--i: 4">
+<article class="item">
   <div class="sheet" data-sc-tilt="5" data-product="roller">
     <img src="assets/range/roller-anthra.webp" width="800" height="1000" alt="Παράθυρο αλουμινίου με ρολό" loading="lazy" decoding="async" data-colour="anthra">
   </div>
@@ -166,7 +166,7 @@
   <p>Ρολά αλουμινίου για παράθυρα και μπαλκονόπορτες.</p>
 </article>
 
-<article class="item" style="--i: 5">
+<article class="item">
   <div class="sheet" data-sc-tilt="5" data-product="shutters">
     <img src="assets/range/shutters-anthra.webp" width="800" height="1000" alt="Δίφυλλα παντζούρια αλουμινίου με περσίδες" loading="lazy" decoding="async" data-colour="anthra">
   </div>
@@ -176,7 +176,7 @@
   <p>Με σταθερές περσίδες. <span class="tbc">Προς επιβεβαίωση</span></p>
 </article>
 
-<article class="item" style="--i: 6">
+<article class="item">
   <div class="sheet" data-sc-tilt="5" data-product="screen">
     <img src="assets/range/screen-anthra.webp" width="800" height="1000" alt="Σίτα ρολό αλουμινίου" loading="lazy" decoding="async" data-colour="anthra">
   </div>
@@ -186,7 +186,7 @@
   <p>Σίτες και εξαρτήματα για τα κουφώματά σας.</p>
 </article>
 
-<article class="item" style="--i: 7">
+<article class="item">
   <div class="sheet" data-sc-tilt="5" data-product="railing">
     <img src="assets/range/railing-anthra.webp" width="800" height="1000" alt="Κάγκελο μπαλκονιού αλουμινίου" loading="lazy" decoding="async" data-colour="anthra">
   </div>
@@ -196,7 +196,7 @@
   <p>Στο χρώμα που θα διαλέξετε, όπως και τα κουφώματα.</p>
 </article>
 
-<article class="item" style="--i: 8">
+<article class="item">
   <div class="sheet" data-sc-tilt="5" data-product="shopfront">
     <img src="assets/range/shopfront-anthra.webp" width="800" height="1000" alt="Βιτρίνα καταστήματος αλουμινίου" loading="lazy" decoding="async" data-colour="anthra">
   </div>
@@ -205,13 +205,15 @@
   <p class="label">Για καταστήματα</p>
   <p>Βιτρίνες και είσοδοι για καταστήματα και επιχειρήσεις.</p>
 </article>
-
-        <div class="rail__end" style="--i: 9">
+    </div>
+    <div class="sc-wrap">
+      <div class="range__end" data-sc-in>
+        <div>
           <h3>Όλα στο χρώμα που διαλέξατε.</h3>
           <p>RAL ματ και περλέ, μεταλλικά, απομίμηση ξύλου και superdurable.</p>
-          <div class="swatches swatches--compact" role="radiogroup" aria-label="Χρώμα αλουμινίου" data-swatches style="margin-top: var(--sc-5)"></div>
-          <a class="more" href="products/">Όλα τα προϊόντα <svg viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
+        <div class="swatches swatches--compact" role="radiogroup" aria-label="Χρώμα αλουμινίου" data-swatches></div>
+        <a class="more" href="products/">Όλα τα προϊόντα <svg viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
   </section>
@@ -279,17 +281,16 @@
     </div>
   </section>
 
-  <!-- 6 · Request: the inquiry plate already knows the colour -->
-  <section id="prosfora" class="close" data-sc-act="pin" data-sc-span="1.3" data-sc-drift="#F3F4F2">
-    <div data-sc-stage>
-      <div class="close__inner" data-sc-cue="0 1 0 0" data-sc-rise="0">
-        <div class="close__say">
-          <h2 class="sc-display sc-display--lg">Ζητήστε προσφορά</h2>
-          <p>Πείτε μας τι χρειάζεστε και θα σας καλέσουμε.</p>
-          <a class="tel bigtel" href="tel:+306972012573">697 201 2573</a>
-          <p class="close__more"><a href="tel:+302102441892">210 244 1892</a> · <a href="mailto:statusystems@gmail.com">statusystems@gmail.com</a></p>
-          <address>Αγαμέμνονος 41, Αχαρνές Αττικής<br>Εργαστήριο 7:30 με 15:30</address>
-        </div>
+  <!-- 6 · Request: the inquiry already knows the colour -->
+  <section id="prosfora" class="close" data-sc-act="flow" data-sc-drift="#F3F4F2">
+    <div class="close__inner">
+      <div class="close__say" data-sc-in>
+        <h2 class="sc-display sc-display--lg">Ζητήστε προσφορά</h2>
+        <p>Πείτε μας τι χρειάζεστε και θα σας καλέσουμε.</p>
+        <a class="tel bigtel" href="tel:+306972012573">697 201 2573</a>
+        <p class="close__more"><a href="tel:+302102441892">210 244 1892</a> · <a href="mailto:statusystems@gmail.com">statusystems@gmail.com</a></p>
+        <address>Αγαμέμνονος 41, Αχαρνές Αττικής<br>Εργαστήριο 7:30 με 15:30</address>
+      </div>
 <form class="plate inquiry" novalidate>
   <fieldset>
     <div class="plate-row">
@@ -328,22 +329,15 @@
   </div>
   <p class="inquiry__status" role="status" data-status></p>
 </form>
-      </div>
+    </div>
+  </section>
+
 <footer class="foot">
   <span>STATUS SYSTEMS<span class="foot__long"> · Ελευθέριος Μπαμπανιώτης · Αγαμέμνονος 41, Αχαρνές · 697 201 2573</span> · 210 244 1892 · <a href="mailto:statusystems@gmail.com">statusystems@gmail.com</a></span>
   <span class="foot__demo">Δοκιμαστική σελίδα</span>
 </footer>
-    </div>
-  </section>
 
 </main>
-
-<div class="hint" data-hint aria-hidden="true">
-  <span class="hint__icon hint__icon--door"><svg viewBox="0 0 28 20"><rect x="1" y="1" width="26" height="18" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="3.5" width="10.5" height="13" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><rect class="hint__sash" x="3.5" y="3.5" width="10.5" height="13" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.5"/></svg></span>
-  <span class="hint__icon hint__icon--next"><svg viewBox="0 0 20 20"><path d="M10 3.5v12M5.5 11l4.5 4.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  <span class="hint__icon hint__icon--side"><svg viewBox="0 0 20 20"><path d="M3.5 10h12M11 5.5l4.5 4.5-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  <span data-hint-text></span>
-</div>
 
 <script src="scrollcraft.js"></script>
 <script>ScrollCraft.mount(document.body);</script>

@@ -1,38 +1,15 @@
-/* Status Systems: the home page hero, door and scroll hint. */
-/* the scroll hint: only shown when someone stops where the page still has more to show */
-.hint {
-  position: fixed; z-index: var(--sc-z-chrome); left: 50%; bottom: calc(1.75rem + env(safe-area-inset-bottom));
-  display: inline-flex; align-items: center; gap: var(--sc-3); padding: 0.6rem 1.05rem 0.6rem 0.85rem;
-  background: rgb(20 24 28 / 0.8); color: #F3F4F2; border-radius: var(--sc-r-pill);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  box-shadow: 0 8px 20px -8px rgb(0 0 0 / 0.4);
-  font-size: var(--sc-t-sm); font-weight: 550; white-space: nowrap; pointer-events: none;
-  opacity: 0; transform: translate(-50%, 8px);
-  transition: opacity 420ms var(--sc-ease-out), transform 420ms var(--sc-ease-out);
-}
-.hint.is-on { opacity: 1; transform: translate(-50%, 0); }
-.hint__icon { display: none; width: 1.45rem; height: 1.1rem; }
-.hint__icon svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.hint[data-kind="door"] .hint__icon--door,
-.hint[data-kind="next"] .hint__icon--next,
-.hint[data-kind="side"] .hint__icon--side { display: block; }
-@media (prefers-reduced-motion: no-preference) {
-  .hint__sash { animation: hint-slide 2.6s ease-in-out infinite; }
-  .hint__icon--next svg { animation: hint-next 1.6s ease-in-out infinite; }
-  .hint__icon--side svg { animation: hint-side 1.6s ease-in-out infinite; }
-}
-@keyframes hint-slide { 0%, 15% { transform: translateX(0); } 50%, 65% { transform: translateX(10.5px); } 100% { transform: translateX(0); } }
-@keyframes hint-next { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(2px); } }
-@keyframes hint-side { 0%, 100% { transform: translateX(-2px); } 50% { transform: translateX(2px); } }
-
+/* Status Systems: the home page hero, its door and the colour dock. */
 /* ------------------------------------------------------------------ hero */
-.hero .sc-stage {
+/* one screen tall, never shorter than the door needs; the scene is sized off the section, not the viewport */
+.hero { height: 100svh; min-height: 34rem; container-type: size; }
+.hero__stage {
+  position: relative; height: 100%; overflow: clip;
   background: #D9D6D0;
   /* the wall left of the door: the door frame starts at 41.5% of the cover-sized scene */
-  --wall-w: calc(50vw - 0.085 * max(100vw, calc(100svh * 16 / 9)) - var(--sc-gutter) - 2.5rem);
+  --wall-w: calc(50cqw - 0.085 * max(100cqw, calc(100cqh * 16 / 9)) - var(--sc-gutter) - 2.5rem);
 }
 .scene {
-  --sw: max(100vw, calc(100svh * 16 / 9));
+  --sw: max(100cqw, calc(100cqh * 16 / 9));
   --sh: calc(var(--sw) * 9 / 16);
   --hx: 58.53%; --hy: 51.9%;
   position: absolute; left: 50%; top: 50%;
@@ -90,7 +67,7 @@ picture { display: contents; }
 
 /* no card: the name is lettered onto the plaster, over a soft patch of brighter wall */
 .plate--label {
-  left: var(--sc-gutter); top: max(calc(var(--chrome-h) + 3rem), 26svh); width: min(30rem, var(--wall-w));
+  left: var(--sc-gutter); top: max(calc(var(--chrome-h) + 3rem), 22cqh); width: min(30rem, var(--wall-w));
   background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0;
   container-type: inline-size;
 }
@@ -109,7 +86,7 @@ picture { display: contents; }
 }
 .hero-cta {
   position: absolute; z-index: var(--sc-z-copy);
-  left: var(--sc-gutter); top: calc(max(calc(var(--chrome-h) + 3rem), 26svh) + var(--label-h, 14rem) + 2.25rem);
+  left: var(--sc-gutter); top: calc(max(calc(var(--chrome-h) + 3rem), 22cqh) + var(--label-h, 14rem) + 2.25rem);
   display: flex; align-items: center; gap: var(--sc-5);
 }
 .hero-cta .tel {
@@ -130,14 +107,34 @@ picture { display: contents; }
   .hero-cta .cta__go { width: 2.1rem; height: 2.1rem; margin-left: var(--sc-1); }
   .hero-cta .tel { width: 2.75rem; min-height: 2.75rem; }
 }
-.plate--swatch { left: var(--sc-gutter); top: max(calc(var(--chrome-h) + 3rem), 26svh); width: min(29rem, 36vw); }
-.plate--swatch h2 { font-family: var(--sc-font-display); font-weight: 650; font-size: var(--sc-t-xl); letter-spacing: var(--sc-track-snug); margin-top: var(--sc-3); }
-.plate--swatch p { margin-top: var(--sc-3); color: var(--sc-ink); font-size: var(--sc-t-sm); max-width: 38ch; }
+/* the colour and the door, in reach below the lettering */
+.dock {
+  left: var(--sc-gutter); bottom: 2rem; max-width: calc(100% - 2 * var(--sc-gutter));
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sc-3) var(--sc-5);
+  padding: var(--sc-4) var(--sc-5);
+}
+.dock__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sc-1) var(--sc-3); min-height: 1.2rem; }
+.dock__now { font-size: var(--sc-t-sm); font-weight: 600; color: var(--sc-ink); }
+.dock .swatches { margin-top: var(--sc-3); }
+.door-toggle {
+  display: inline-flex; align-items: center; gap: var(--sc-2);
+  min-height: 2.75rem; padding: 0 var(--sc-4) 0 var(--sc-3);
+  background: transparent; color: var(--sc-ink);
+  border: 1px solid var(--sc-hairline-strong); border-radius: var(--sc-r-pill);
+  font: inherit; font-size: var(--sc-t-sm); font-weight: 600; cursor: pointer;
+  transition: border-color var(--sc-d-fast) var(--sc-ease-out), transform 120ms var(--sc-ease-out);
+}
+.door-toggle:hover { border-color: var(--sc-ink-soft); }
+.door-toggle:active { transform: scale(0.97); }
+.door-toggle:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+.door-toggle svg { width: 1.35rem; height: 1.35rem; flex: none; color: var(--sc-accent); }
+.door-toggle__sash { transition: transform 300ms var(--sc-ease-out); }
+.door-toggle[aria-pressed="true"] .door-toggle__sash { transform: translateX(7px); }
 
 
 @media (max-aspect-ratio: 4/5) {
   .scene {
-    --sw: max(100vw, calc(100svh * 9 / 16));
+    --sw: max(100cqw, calc(100cqh * 9 / 16));
     --sh: calc(var(--sw) * 16 / 9);
     --hx: 50.13%; --hy: 51.56%;
   }
@@ -152,16 +149,21 @@ picture { display: contents; }
   .plate--label p:last-child { display: none; }
   .hero-cta { top: auto; bottom: calc(1.25rem + env(safe-area-inset-bottom)); left: var(--sc-gutter); right: var(--sc-gutter); }
   .hero-cta .cta { flex: 1; justify-content: space-between; }
-  .hint[data-pos="above-cta"] { bottom: calc(1.25rem + 3.25rem + 0.9rem + env(safe-area-inset-bottom)); }
-  .hint[data-pos="top"] { top: calc(var(--chrome-h) + 0.9rem); bottom: auto; }
-  .plate--swatch { top: auto; bottom: calc(1rem + env(safe-area-inset-bottom)); left: var(--sc-gutter); right: var(--sc-gutter); width: auto; padding: var(--sc-4); }
-  .plate--swatch h2 { font-size: var(--sc-t-lg); margin-top: var(--sc-1); }
-  .plate--swatch p { display: none; }
-  .plate--swatch .swatches { margin-top: var(--sc-3); grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .plate--swatch .swatch { grid-template-columns: 1fr; place-items: center; padding: 0; min-height: 2.9rem; }
-  .plate--swatch .swatch__chip { grid-row: auto; width: 1.8rem; height: 1.8rem; }
-  .plate--swatch .swatch__name, .plate--swatch .swatch__code { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .plate--swatch .plate__now { display: block; margin-top: var(--sc-3); font-size: var(--sc-t-sm); font-weight: 600; color: var(--sc-ink); }
+  /* the colour dock sits above the call buttons, below the door */
+  .dock {
+    left: var(--sc-gutter); right: var(--sc-gutter); bottom: calc(1.25rem + 3.25rem + 0.75rem + env(safe-area-inset-bottom));
+    max-width: none; flex-wrap: nowrap; gap: var(--sc-3); padding: var(--sc-3);
+  }
+  .dock__colour { flex: 1; min-width: 0; }
+  .dock .swatches { margin-top: var(--sc-2); grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .dock .swatch { min-height: 2.6rem; }
+  .dock .swatch__chip { width: 1.7rem; height: 1.7rem; }
+  .door-toggle { width: 2.75rem; height: 2.6rem; min-height: 0; padding: 0; justify-content: center; flex: none; border-radius: var(--sc-r-sm); }
+  .door-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-aspect-ratio: 4/5) and (max-height: 700px) {
+  .dock .label { display: none; }
+  .dock .swatches { margin-top: var(--sc-1); }
 }
 
 
@@ -169,4 +171,9 @@ picture { display: contents; }
 @media (prefers-reduced-motion: reduce) {
   .plane, .sash-photo { transform: none !important; }
   .sash-photo { translate: calc(var(--open) * var(--travel)) 0; }
+}
+
+/* a phone on its side: the hero is taller than the screen, keep the lettering short */
+@media (max-height: 560px) and (min-aspect-ratio: 4/5) {
+  .plate--label p:last-child { display: none; }
 }
