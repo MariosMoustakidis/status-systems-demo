@@ -65,7 +65,7 @@ picture { display: contents; }
 }
 
 
-/* no card: the name is lettered onto the plaster, over a soft patch of brighter wall */
+/* no card: the headline is lettered onto the plaster, over a soft patch of brighter wall */
 .plate--label {
   left: var(--sc-gutter); top: max(calc(var(--chrome-h) + 3rem), 22cqh); width: min(30rem, var(--wall-w));
   background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0;
@@ -78,7 +78,7 @@ picture { display: contents; }
 .plate--label .label { color: #2A2926; letter-spacing: 0.14em; }
 .plate--label h1 {
   margin-top: var(--sc-3); color: #1B1C1C;
-  font-size: min(4.2rem, 14.5cqi); font-weight: 650; line-height: 1; letter-spacing: -0.03em; white-space: nowrap;
+  font-size: min(3rem, 9.6cqi); font-weight: 650; line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance;
 }
 .plate--label p:last-child {
   margin-top: var(--sc-4); color: #2A2A28;
@@ -144,7 +144,7 @@ picture { display: contents; }
   .plant { left: 62.09%; top: 43.01%; width: 37.91%; height: 48.16%; }
   .plate--label { top: calc(var(--chrome-h) + 1rem); left: var(--sc-gutter); right: var(--sc-gutter); width: auto; }
   .plate--label::before { inset: -2rem; }
-  .plate--label h1 { font-size: 2.6rem; margin-top: var(--sc-2); }
+  .plate--label h1 { font-size: min(1.8rem, 8cqi); line-height: 1.1; margin-top: var(--sc-2); }
   .plate--label p:last-child { display: none; }
   /* phones: the photo and the name; the colour band sits under it, the bottom bar carries the calls to action */
   .hero { height: auto; min-height: 0; container-type: normal; }
@@ -172,6 +172,12 @@ picture { display: contents; }
 @media (prefers-reduced-motion: reduce) {
   .plane, .sash-photo { transform: none !important; }
   .sash-photo { translate: calc(var(--open) * var(--travel)) 0; }
+}
+
+/* short laptop screens: the headline and its line shrink so the buttons stay clear of the colour panel */
+@media (max-height: 800px) and (min-aspect-ratio: 4/5) {
+  .plate--label h1 { font-size: min(2.5rem, 8.4cqi); }
+  .plate--label p:last-child { margin-top: var(--sc-3); font-size: var(--sc-t-base); }
 }
 
 /* a phone on its side: the hero is taller than the screen, keep the lettering short */
