@@ -1,4 +1,4 @@
-/* Status Systems: the home page hero, its door and the colour dock. */
+/* Status Systems: the home page hero and its door. */
 /* ------------------------------------------------------------------ hero */
 /* one screen tall, never shorter than the door needs; the scene is sized off the section, not the viewport */
 .hero { position: relative; height: 100svh; min-height: 34rem; container-type: size; }
@@ -109,20 +109,14 @@ picture { display: contents; }
   .hero-cta .cta__go { width: 1.05rem; height: 1.05rem; }
   .hero-cta .tel { width: 2.75rem; min-height: 2.75rem; }
 }
-/* the colour and the door, in reach below the lettering */
-.dock {
-  left: var(--sc-gutter); bottom: 2rem; max-width: calc(100% - 2 * var(--sc-gutter));
-  display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sc-3) var(--sc-5);
-  padding: var(--sc-4) var(--sc-5);
-}
-.dock__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sc-1) var(--sc-3); min-height: 1.2rem; }
-.dock__now { font-size: var(--sc-t-sm); font-weight: 600; color: var(--sc-ink); }
-.dock .swatches { margin-top: var(--sc-3); }
+/* the door's own button, on the photo; the colour is picked beside the products */
 .door-toggle {
+  position: absolute; z-index: var(--sc-z-copy); left: var(--sc-gutter); bottom: 2rem;
   display: inline-flex; align-items: center; gap: var(--sc-2);
   min-height: 2.75rem; padding: 0 var(--sc-4) 0 var(--sc-3);
-  background: transparent; color: var(--sc-ink);
-  border: 1px solid var(--sc-hairline-strong); border-radius: var(--sc-r-pill);
+  background: color-mix(in oklab, var(--sc-surface) 90%, transparent); color: var(--sc-ink);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: var(--sc-e1);
+  border: 1px solid var(--sc-hairline); border-radius: var(--sc-r-pill);
   font: inherit; font-size: var(--sc-t-sm); font-weight: 600; cursor: pointer;
   transition: border-color var(--sc-d-fast) var(--sc-ease-out), transform 120ms var(--sc-ease-out);
 }
@@ -149,25 +143,13 @@ picture { display: contents; }
   .plate--label::before { inset: -2rem; }
   .plate--label h1 { font-size: min(1.8rem, 8cqi); line-height: 1.1; margin-top: var(--sc-2); }
   .plate--label p:last-child { display: none; }
-  /* phones: the photo and the name; the colour band sits under it, the bottom bar carries the calls to action */
+  /* phones: the photo fills the screen down to the bottom bar, which carries the calls to action */
   .hero { height: auto; min-height: 0; container-type: normal; }
-  .hero__stage { height: max(calc(100svh - 13.75rem), 32rem); container-type: size; }
+  .hero__stage { height: max(calc(100svh - var(--actbar-h, 0px)), 30rem); container-type: size; }
   /* top-aligned, but never so low that the bottom of the door drops out of the frame (portrait tablets) */
   .scene { top: 0; translate: -50% min(0px, calc(100cqh - 0.8 * var(--sh))); }
   .hero-cta { display: none; }
-  .dock {
-    position: static; max-width: none;
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sc-4);
-    padding: var(--sc-5) var(--sc-gutter) var(--sc-6);
-    background: var(--sc-surface); border: 0; border-bottom: 1px solid var(--sc-hairline); border-radius: 0; box-shadow: none;
-  }
-  .dock__colour { display: contents; }
-  .dock__title { grid-column: 1; grid-row: 1; flex-direction: column; align-items: flex-start; gap: 0.15rem; }
-  .dock__now { font-size: var(--sc-t-base); }
-  .door-toggle { grid-column: 2; grid-row: 1; }
-  .dock .swatches { grid-column: 1 / -1; grid-row: 2; margin: 0; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sc-2); }
-  .dock .swatch { min-height: 3rem; }
-  .dock .swatch__chip { width: 2rem; height: 2rem; }
+  .door-toggle { bottom: var(--sc-5); }
 }
 
 
