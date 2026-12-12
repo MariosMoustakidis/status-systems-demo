@@ -82,7 +82,7 @@ a { color: inherit; }
 .menu__links small { display: block; margin-top: 0.15rem; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
 .menu__links svg { width: 1.25rem; height: 1.25rem; flex: none; color: var(--sc-accent); }
 .menu__act { display: grid; gap: var(--sc-3); justify-items: center; margin-top: var(--sc-5); }
-.menu__act .cta { width: 100%; justify-content: space-between; }
+.menu__act .cta { width: 100%; }
 .menu__tel { padding-block: var(--sc-2); }
 .menu__more { font-size: var(--sc-t-sm); }
 .menu__more a { text-decoration: underline; text-decoration-color: var(--sc-hairline-strong); text-underline-offset: 0.2em; }
@@ -103,36 +103,27 @@ a { color: inherit; }
 .tel:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 
 .cta {
-  display: inline-flex; align-items: center; gap: var(--sc-3);
-  min-height: 3.25rem; padding: 0 0.4rem 0 0.45rem;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 3.25rem; padding: 0 1.3rem 0 1.5rem;
   background: var(--sc-accent); color: var(--sc-accent-ink);
   border: 0; border-radius: var(--sc-r-pill);
-  font: inherit; font-weight: 600; font-size: var(--sc-t-base);
+  font: inherit; font-weight: 650; font-size: var(--sc-t-base); letter-spacing: 0.005em;
   text-decoration: none; white-space: nowrap; cursor: pointer;
-  box-shadow: 0 1px 2px rgb(10 40 70 / 0.2), 0 10px 20px -10px rgb(9 90 150 / 0.6);
-  transition: background-color var(--sc-d-fast) var(--sc-ease-out), transform 120ms var(--sc-ease-out);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(10 40 70 / 0.24), 0 10px 22px -12px rgb(9 90 150 / 0.75);
+  transition: background-color var(--sc-d-fast) var(--sc-ease-out), box-shadow var(--sc-d-fast) var(--sc-ease-out), transform 120ms var(--sc-ease-out);
 }
-.cta:hover { background: color-mix(in oklab, var(--sc-accent) 88%, black); }
+.cta:hover { background: color-mix(in oklab, var(--sc-accent) 86%, black); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1px 2px rgb(10 40 70 / 0.24), 0 14px 26px -12px rgb(9 90 150 / 0.85); }
 .cta:active { transform: translateY(1px); }
 .cta:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 3px; }
 .cta:disabled { opacity: 0.5; cursor: not-allowed; }
-/* the chosen colour travels with the call to action */
-.cta__chip {
-  width: 2.35rem; height: 2.35rem; border-radius: 50%; flex: none;
-  background: var(--frame-grain-v), var(--frame);
-  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.85);
-}
-.cta__go {
-  display: inline-grid; place-items: center; flex: none;
-  width: 2.45rem; height: 2.45rem; margin-left: var(--sc-2); border-radius: 50%;
-  background: #fff; color: var(--sc-accent);
-  transition: transform 160ms var(--sc-ease-out);
-}
-.cta__go svg { width: 1.1rem; height: 1.1rem; }
+.cta__go { display: inline-grid; place-items: center; flex: none; width: 1.2rem; height: 1.2rem; transition: transform 160ms var(--sc-ease-out); }
+.cta__go svg { width: 100%; height: 100%; }
 .cta:hover .cta__go { transform: translateX(3px); }
-.bar .cta { min-height: 2.75rem; gap: var(--sc-2); padding: 0 0.3rem 0 0.35rem; font-size: var(--sc-t-sm); box-shadow: var(--sc-e1); }
-.bar .cta__chip { width: 2rem; height: 2rem; }
-.bar .cta__go { width: 2.1rem; height: 2.1rem; margin-left: var(--sc-1); }
+/* the call button leads with its phone, and the phone does not slide */
+.cta--call { padding: 0 1.5rem 0 1.25rem; }
+.cta--call:hover .cta__go { transform: none; }
+.bar .cta { min-height: 2.75rem; gap: 0.45rem; padding: 0 1rem 0 1.2rem; font-size: var(--sc-t-sm); }
+.bar .cta__go { width: 1.05rem; height: 1.05rem; }
 
 
 /* labels: museum plates pinned to the wall */
@@ -360,7 +351,7 @@ a { color: inherit; }
   .swatches--compact .swatch { min-height: 2.6rem; }
   .inquiry__send { margin-top: var(--sc-4); }
   .inquiry__send { justify-content: center; }
-  .inquiry__send .cta--send { flex: 1 1 100%; justify-content: space-between; }
+  .inquiry__send .cta--send { flex: 1 1 100%; }
   .foot { padding-block: var(--sc-3); }
   .foot .foot__demo, .foot .foot__long { display: none; }
 }
