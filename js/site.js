@@ -183,13 +183,16 @@
     function easeInOut(t) {
       return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     }
+    // one run of the door: the handle turns up, then the panel slides; closing plays it backwards
+    var TURN_MS = 450;
     var OPEN_MS = 2400;
+    var TURN_SHARE = TURN_MS / (TURN_MS + OPEN_MS);
     var door = { value: 0, from: 0, to: 0, start: 0, ms: 0 };
     function setDoor(target, animate) {
       door.from = door.value;
       door.to = target;
       door.start = performance.now();
-      door.ms = animate && !reduce ? OPEN_MS * Math.abs(target - door.value) : 0;
+      door.ms = animate && !reduce ? (TURN_MS + OPEN_MS) * Math.abs(target - door.value) : 0;
       var open = target === 1;
       doorButton.setAttribute('aria-pressed', String(open));
       doorButton.setAttribute('aria-label', open ? 'Κλείστε τη συρόμενη πόρτα' : 'Ανοίξτε τη συρόμενη πόρτα');
@@ -230,9 +233,12 @@
     var lastOpen = -1;
     function frame(now) {
       var t = door.ms ? Math.min((now - door.start) / door.ms, 1) : 1;
-      door.value = door.from + (door.to - door.from) * easeInOut(t);
+      door.value = door.from + (door.to - door.from) * t;
       if (Math.abs(door.value - lastOpen) > 0.0005) {
-        scene.style.setProperty('--open', door.value.toFixed(4));
+        var turn = Math.min(door.value / TURN_SHARE, 1);
+        var slide = Math.max((door.value - TURN_SHARE) / (1 - TURN_SHARE), 0);
+        scene.style.setProperty('--turn', easeInOut(turn).toFixed(4));
+        scene.style.setProperty('--open', easeInOut(slide).toFixed(4));
         lastOpen = door.value;
       }
       if (!invited && t === 1 && door.to === 1) {
