@@ -192,10 +192,11 @@ a { color: inherit; }
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--sc-5) var(--sc-8);
   margin-top: var(--sc-8); padding-top: var(--sc-6); border-top: 1px solid var(--sc-hairline-strong);
 }
-.range__end > div:first-child { flex: 1 1 22rem; }
-.range__end h3 { font-family: var(--sc-font-display); font-weight: 650; font-size: var(--sc-t-xl); letter-spacing: var(--sc-track-snug); line-height: var(--sc-leading-tight); }
-.range__end p { margin-top: var(--sc-2); font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
-.range__end .swatches, .range__end .more { margin-top: 0; }
+.range__end p { flex: 1 1 22rem; font-size: var(--sc-t-sm); color: var(--sc-ink-soft); }
+.range__end .more { margin-top: 0; }
+/* the colour bar sits right above the cards, so a pick is seen where it lands */
+.range__tools { margin-top: var(--sc-7); }
+.range__tools + .rail { margin-top: var(--sc-7); }
 @media (max-width: 1000px) and (min-width: 861px) {
   .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -542,6 +543,11 @@ a { color: inherit; }
   .page-head { padding: calc(var(--chrome-h) + var(--sc-6)) 0 var(--sc-5); }
   /* products: the colour and jump bar scrolls away on phones instead of sticking */
   .tools-bar { position: static; }
+  /* home: the cards are one swipe row, so the colours stay pinned above them while it is in view */
+  .tools-bar.range__tools { position: sticky; }
+  .range__tools .colour-pick .label { display: none; }
+  .range__tools .colour-pick { display: block; }
+  .range__tools .colour-pick .swatches--compact { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   /* the facts: one per row, the figure beside its line */
   .facts__row { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .facts__row > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: var(--sc-4); align-items: baseline; padding-block: var(--sc-4); border-bottom: 1px solid var(--sc-hairline-strong); }
