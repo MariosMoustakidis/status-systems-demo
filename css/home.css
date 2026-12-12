@@ -1,7 +1,7 @@
 /* Status Systems: the home page hero, its door and the colour dock. */
 /* ------------------------------------------------------------------ hero */
 /* one screen tall, never shorter than the door needs; the scene is sized off the section, not the viewport */
-.hero { height: 100svh; min-height: 34rem; container-type: size; }
+.hero { position: relative; height: 100svh; min-height: 34rem; container-type: size; }
 .hero__stage {
   position: relative; height: 100%; overflow: clip;
   background: #D9D6D0;
@@ -146,23 +146,25 @@ picture { display: contents; }
   .plate--label::before { inset: -2rem; }
   .plate--label h1 { font-size: 2.6rem; margin-top: var(--sc-2); }
   .plate--label p:last-child { display: none; }
-  .hero-cta { top: auto; bottom: calc(1.25rem + env(safe-area-inset-bottom)); left: var(--sc-gutter); right: var(--sc-gutter); }
-  .hero-cta .cta { flex: 1; }
-  /* the colour dock sits above the call buttons, below the door */
+  /* phones: the photo and the name; the colour band sits under it, the bottom bar carries the calls to action */
+  .hero { height: auto; min-height: 0; container-type: normal; }
+  .hero__stage { height: max(calc(100svh - 13.75rem), 32rem); container-type: size; }
+  /* top-aligned, but never so low that the bottom of the door drops out of the frame (portrait tablets) */
+  .scene { top: 0; translate: -50% min(0px, calc(100cqh - 0.8 * var(--sh))); }
+  .hero-cta { display: none; }
   .dock {
-    left: var(--sc-gutter); right: var(--sc-gutter); bottom: calc(1.25rem + 3.25rem + 0.75rem + env(safe-area-inset-bottom));
-    max-width: none; flex-wrap: nowrap; gap: var(--sc-3); padding: var(--sc-3);
+    position: static; max-width: none;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sc-4);
+    padding: var(--sc-5) var(--sc-gutter) var(--sc-6);
+    background: var(--sc-surface); border: 0; border-bottom: 1px solid var(--sc-hairline); border-radius: 0; box-shadow: none;
   }
-  .dock__colour { flex: 1; min-width: 0; }
-  .dock .swatches { margin-top: var(--sc-2); grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .dock .swatch { min-height: 2.6rem; }
-  .dock .swatch__chip { width: 1.7rem; height: 1.7rem; }
-  .door-toggle { width: 2.75rem; height: 2.6rem; min-height: 0; padding: 0; justify-content: center; flex: none; border-radius: var(--sc-r-sm); }
-  .door-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-}
-@media (max-aspect-ratio: 4/5) and (max-height: 700px) {
-  .dock .label { display: none; }
-  .dock .swatches { margin-top: var(--sc-1); }
+  .dock__colour { display: contents; }
+  .dock__title { grid-column: 1; grid-row: 1; flex-direction: column; align-items: flex-start; gap: 0.15rem; }
+  .dock__now { font-size: var(--sc-t-base); }
+  .door-toggle { grid-column: 2; grid-row: 1; }
+  .dock .swatches { grid-column: 1 / -1; grid-row: 2; margin: 0; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sc-2); }
+  .dock .swatch { min-height: 3rem; }
+  .dock .swatch__chip { width: 2rem; height: 2rem; }
 }
 
 

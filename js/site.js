@@ -266,6 +266,15 @@
     }
   }, { passive: true });
 
+  // ---- the phone action bar steps aside while the form is on screen ------------
+  var actbar = document.querySelector('[data-actbar]');
+  var inquiry = document.querySelector('.inquiry');
+  if (actbar && inquiry) {
+    new IntersectionObserver(function (entries) {
+      actbar.classList.toggle('is-hidden', entries[0].isIntersecting);
+    }).observe(inquiry);
+  }
+
   // ---- the inquiry: honest about being a demo -------------------------------
   var form = document.querySelector('.inquiry');
   if (form) {
