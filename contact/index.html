@@ -97,13 +97,23 @@
 <label class="chip"><input type="radio" name="system" value="Δεν ξέρω ακόμα"><span>Δεν ξέρω ακόμα</span></label>
     </div>
   </fieldset>
-  <div class="plate-row field">
-    <label class="label" for="f-name">Όνομα</label>
-    <input id="f-name" name="name" autocomplete="name">
+  <div class="field-pair">
+    <div class="plate-row field">
+      <label class="label" for="f-name">Όνομα</label>
+      <input id="f-name" name="name" autocomplete="name">
+    </div>
+    <div class="plate-row field">
+      <label class="label" for="f-tel">Τηλέφωνο</label>
+      <input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel">
+    </div>
   </div>
   <div class="plate-row field">
-    <label class="label" for="f-tel">Τηλέφωνο</label>
-    <input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel">
+    <label class="label" for="f-area">Περιοχή <span class="label__opt">προαιρετικό</span></label>
+    <input id="f-area" name="area" autocomplete="address-level2" placeholder="π.χ. Αχαρνές">
+  </div>
+  <div class="plate-row field">
+    <label class="label" for="f-message">Μήνυμα <span class="label__opt">προαιρετικό</span></label>
+    <textarea id="f-message" name="message" rows="3" placeholder="Τι χρειάζεστε; π.χ. δύο παράθυρα και μια μπαλκονόπορτα, στη θέση παλιών"></textarea>
   </div>
   <div class="inquiry__send">
     <button class="cta cta--send" type="submit">Ζητήστε προσφορά<span class="cta__go" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
