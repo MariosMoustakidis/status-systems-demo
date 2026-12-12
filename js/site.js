@@ -314,7 +314,7 @@
       event.preventDefault();
       var system = form.querySelector('input[name="system"]:checked').value;
       var status = form.querySelector('[data-status]');
-      status.textContent = 'Δοκιμαστική σελίδα: η φόρμα δεν αποστέλλεται ακόμα. Επιλογή: ' + system + ', ' + current.name + '. Για προσφορά καλέστε στο 697 201 2573.';
+      status.textContent = 'Δοκιμαστική σελίδα: η φόρμα δεν αποστέλλεται ακόμα. Επιλογή: ' + system + '. Για προσφορά καλέστε στο 697 201 2573.';
     });
 
     // a product page link carries the system: /contact/?system=Ρολά
