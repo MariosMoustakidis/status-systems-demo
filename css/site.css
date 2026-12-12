@@ -404,6 +404,17 @@ a { color: inherit; }
   .foot__demo { margin-left: 0; font-size: var(--sc-t-xs); }
   .foot__reach a { display: inline-block; padding-block: 0.3rem; color: var(--sc-ink); }
 }
+
+/* a phone on its side: the bar is slimmer and its buttons take their own width, on the right under the thumb */
+@media (max-width: 860px) and (min-aspect-ratio: 4/3) {
+  :root { --actbar-h: calc(3.75rem + env(safe-area-inset-bottom)); }
+  .actbar {
+    grid-template-columns: auto auto; justify-content: end;
+    padding: 0.5rem max(var(--sc-gutter), env(safe-area-inset-right)) calc(0.5rem + env(safe-area-inset-bottom)) max(var(--sc-gutter), env(safe-area-inset-left));
+  }
+  .actbar__call, .actbar .cta { min-height: 2.75rem; }
+  .actbar .cta { padding-inline: 1.5rem; }
+}
 @media (max-width: 400px) {
   .chip span { padding: 0 var(--sc-2); }
 }
