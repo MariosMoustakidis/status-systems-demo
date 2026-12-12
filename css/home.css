@@ -42,9 +42,12 @@ picture { display: contents; }
 }
 
 /* the door: photographed per colour; the sliding panel is its own layer */
-.stack, .stack picture { position: absolute; inset: 0; }
-.stack img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 360ms var(--sc-ease-out); }
-.stack img.is-on { opacity: 1; }
+/* a colour change fades the new photo in on top; the old one stays opaque underneath until the fade
+   is done, so the view behind the room never shows through the wall mid-swap */
+.stack { position: absolute; inset: 0; isolation: isolate; }
+.stack picture { position: absolute; inset: 0; }
+.stack img { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0; transition: opacity 0s linear 380ms; }
+.stack img.is-on { z-index: 1; opacity: 1; transition: opacity 360ms var(--sc-ease-out); }
 .sash-photo {
   position: absolute; left: 42.721%; top: 19.542%; width: 16.324%; height: 64.706%;
   --travel: 93.69%;

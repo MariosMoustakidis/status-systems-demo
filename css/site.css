@@ -177,11 +177,12 @@ a { color: inherit; }
   background: #E9E8E4; border-radius: var(--sc-r-sm);
   box-shadow: var(--sc-e2);
 }
+.sheet { isolation: isolate; }
 .sheet img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  opacity: 0; transition: opacity 320ms var(--sc-ease-out);
+  z-index: 0; opacity: 0; transition: opacity 0s linear 340ms;
 }
-.sheet img.is-on { opacity: 1; }
+.sheet img.is-on { z-index: 1; opacity: 1; transition: opacity 320ms var(--sc-ease-out); }
 .illus { margin-top: var(--sc-2); font-size: var(--sc-t-xs); color: var(--sc-ink-soft); }
 .item h3 { font-family: var(--sc-font-display); font-weight: 650; font-size: var(--sc-t-xl); letter-spacing: var(--sc-track-snug); margin-top: var(--sc-4); }
 .item .label { margin-top: var(--sc-2); }

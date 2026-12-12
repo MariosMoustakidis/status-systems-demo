@@ -105,9 +105,29 @@
     document.querySelectorAll('[data-colour-name]').forEach(function (el) {
       el.textContent = colour.name + ' · ' + colour.code;
     });
-    document.querySelectorAll('.sheet[data-product] img, [data-stack] img').forEach(function (img) {
-      img.classList.toggle('is-on', img.dataset.colour === colour.id);
+    document.querySelectorAll('.sheet[data-product], [data-stack]').forEach(function (group) {
+      var next = group.querySelector('img[data-colour="' + colour.id + '"]');
+      if (next) {
+        showWhenLoaded(group, next);
+      }
     });
+  }
+
+  // swap only once the new photo can paint, so a slow connection never shows an empty frame
+  function showWhenLoaded(group, next) {
+    function swap() {
+      if (current.id !== next.dataset.colour) {
+        return;
+      }
+      group.querySelectorAll('img').forEach(function (img) {
+        img.classList.toggle('is-on', img === next);
+      });
+    }
+    if (next.complete && next.naturalWidth) {
+      swap();
+      return;
+    }
+    next.decode().then(swap, swap);
   }
   setColour(current);
 
