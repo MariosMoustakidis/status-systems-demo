@@ -310,11 +310,122 @@
   // ---- the inquiry: honest about being a demo -------------------------------
   var form = document.querySelector('.inquiry');
   if (form) {
+    var status = form.querySelector('[data-status]');
+    var nameInput = form.querySelector('#f-name');
+    var telInput = form.querySelector('#f-tel');
+
+    // name and phone are all the workshop needs to call back; each says what is wrong under it
+    function showError(input, message) {
+      var error = document.getElementById(input.getAttribute('aria-describedby'));
+      error.textContent = message;
+      input.closest('.field').classList.toggle('is-invalid', Boolean(message));
+      input.setAttribute('aria-invalid', String(Boolean(message)));
+    }
+    function checkName() {
+      var message = nameInput.value.trim() ? '' : 'Γράψτε το όνομά σας.';
+      showError(nameInput, message);
+      return !message;
+    }
+    // a Greek number has ten digits; +30 or 0030 in front is fine
+    function checkTel() {
+      var digits = telInput.value.replace(/[^0-9]/g, '').replace(/^(0030|30)(?=[0-9]{10}$)/, '');
+      var message = '';
+      if (!digits) {
+        message = 'Γράψτε ένα τηλέφωνο για να σας καλέσουμε.';
+      } else if (!/^[26][0-9]{9}$/.test(digits)) {
+        message = 'Ελέγξτε το τηλέφωνο: θέλει 10 ψηφία.';
+      }
+      showError(telInput, message);
+      return !message;
+    }
+    function checkField(input) {
+      if (input === nameInput) {
+        return checkName();
+      }
+      return checkTel();
+    }
+    // checked on leaving a filled field, and again while fixing one marked wrong
+    [nameInput, telInput].forEach(function (input) {
+      input.addEventListener('blur', function () {
+        if (input.value.trim()) {
+          checkField(input);
+        }
+      });
+      input.addEventListener('input', function () {
+        if (input.getAttribute('aria-invalid') === 'true') {
+          checkField(input);
+        }
+      });
+    });
+
     form.addEventListener('submit', function (event) {
       event.preventDefault();
+      var nameOk = checkName();
+      var telOk = checkTel();
+      if (!nameOk || !telOk) {
+        status.textContent = '';
+        (nameOk ? telInput : nameInput).focus();
+        return;
+      }
       var system = form.querySelector('input[name="system"]:checked').value;
-      var status = form.querySelector('[data-status]');
-      status.textContent = 'Δοκιμαστική σελίδα: η φόρμα δεν αποστέλλεται ακόμα. Επιλογή: ' + system + '. Για προσφορά καλέστε στο 697 201 2573.';
+      var photoNote = photos.length ? ' Οι φωτογραφίες (' + photos.length + ') δεν ανεβαίνουν στη δοκιμαστική σελίδα.' : '';
+      status.textContent = 'Δοκιμαστική σελίδα: η φόρμα δεν αποστέλλεται ακόμα. Επιλογή: ' + system + '.' + photoNote + ' Για προσφορά καλέστε στο 697 201 2573.';
+    });
+
+    // photos: previewed on the visitor's own device only; nothing is uploaded from the demo
+    var photos = [];
+    var photoInput = form.querySelector('[data-photos]');
+    var drop = form.querySelector('[data-drop]');
+    var thumbs = form.querySelector('[data-thumbs]');
+    function renderThumbs() {
+      thumbs.querySelectorAll('img').forEach(function (img) {
+        URL.revokeObjectURL(img.src);
+      });
+      thumbs.textContent = '';
+      photos.forEach(function (file, index) {
+        var item = document.createElement('li');
+        var img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        img.alt = file.name;
+        var remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'thumbs__remove';
+        remove.setAttribute('aria-label', 'Αφαίρεση ' + file.name);
+        remove.textContent = '×';
+        remove.addEventListener('click', function () {
+          photos.splice(index, 1);
+          renderThumbs();
+        });
+        item.append(img, remove);
+        thumbs.append(item);
+      });
+    }
+    function addPhotos(files) {
+      Array.prototype.forEach.call(files, function (file) {
+        if (file.type.indexOf('image/') === 0) {
+          photos.push(file);
+        }
+      });
+      renderThumbs();
+    }
+    photoInput.addEventListener('change', function () {
+      addPhotos(photoInput.files);
+      photoInput.value = '';
+    });
+    ['dragenter', 'dragover'].forEach(function (type) {
+      drop.addEventListener(type, function (event) {
+        event.preventDefault();
+        drop.classList.add('is-over');
+      });
+    });
+    ['dragleave', 'drop'].forEach(function (type) {
+      drop.addEventListener(type, function () {
+        drop.classList.remove('is-over');
+      });
+    });
+    drop.addEventListener('drop', function (event) {
+      event.preventDefault();
+      addPhotos(event.dataTransfer.files);
     });
 
     // a product page link carries the system: /contact/?system=Ρολά
