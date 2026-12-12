@@ -109,38 +109,39 @@ picture { display: contents; }
   .hero-cta .cta__go { width: 1.05rem; height: 1.05rem; }
   .hero-cta .tel { width: 2.75rem; min-height: 2.75rem; }
 }
-/* the door's own button rides on the glass beside the handle, through the slide and the room's zoom.
+/* the door handle is the button: an invisible tap area over it, through the slide and the room's zoom.
    --kx/--ky: the handle with the door shut; --kt: how far it slides; --ox/--oy: the zoom origin (--hx/--hy as fractions) */
 .door-toggle {
   --kx: 0.4315; --ky: 0.5837; --kt: 0.1529; --ox: 0.5853; --oy: 0.519;
   --zoom: calc(1 + 0.13 * var(--open));
   position: absolute; z-index: 2; left: 0; top: 0;
   translate:
-    calc(var(--sw) * (var(--ox) + (var(--kx) + var(--open) * var(--kt) - var(--ox)) * var(--zoom)) + 0.55rem)
+    calc(var(--sw) * (var(--ox) + (var(--kx) + var(--open) * var(--kt) - var(--ox)) * var(--zoom)) - 50%)
     calc(var(--sh) * (var(--oy) + (var(--ky) - var(--oy)) * var(--zoom)) - 50%);
-  display: grid; place-items: center;
-  width: 2.75rem; height: 2.75rem; padding: 0;
-  background: var(--sc-accent); color: #fff;
-  border: 2px solid rgb(255 255 255 / 0.9); border-radius: 50%;
-  box-shadow: 0 4px 14px rgb(10 30 50 / 0.3);
-  cursor: pointer;
-  transition: transform 160ms var(--sc-ease-out);
+  width: 3rem; height: 4rem; padding: 0;
+  background: none; border: 0; border-radius: var(--sc-r-pill);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
-.door-toggle:hover { transform: scale(1.08); }
-.door-toggle:active { transform: scale(0.94); }
-.door-toggle:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 3px; }
-.door-toggle svg { width: 1.2rem; height: 1.2rem; transition: rotate 300ms var(--sc-ease-out); }
-.door-toggle[aria-pressed="true"] svg { rotate: 180deg; }
-/* until the first tap, two rings ripple out of it */
+.door-toggle:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 2px; }
+/* once the door has opened by itself, rings ripple out of the handle until the first tap */
 .door-toggle::before, .door-toggle::after {
-  content: ""; position: absolute; inset: -2px; border-radius: 50%; pointer-events: none;
-  border: 2px solid var(--sc-accent); opacity: 0;
+  content: ""; position: absolute; left: 50%; top: 50%; width: 1.75rem; height: 1.75rem; margin: -0.875rem;
+  border-radius: 50%; pointer-events: none; opacity: 0;
 }
-.door-toggle.is-inviting::before, .door-toggle.is-inviting::after { animation: door-ripple 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
-.door-toggle.is-inviting::after { animation-delay: 1.2s; }
+.door-toggle::before { background: rgb(255 255 255 / 0.55); box-shadow: 0 0 0 2px var(--sc-accent); }
+.door-toggle::after { border: 2px solid var(--sc-accent); }
+.door-toggle.is-inviting::before { animation: door-glow 2.4s ease-in-out infinite; }
+.door-toggle.is-inviting::after { animation: door-ripple 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+@media (hover: hover) and (pointer: fine) {
+  .door-toggle:hover::before { opacity: 0.6; transition: opacity 160ms var(--sc-ease-out); }
+}
+@keyframes door-glow {
+  0%, 100% { transform: scale(0.85); opacity: 0.35; }
+  50% { transform: scale(1); opacity: 0.75; }
+}
 @keyframes door-ripple {
-  0% { transform: scale(1); opacity: 0.7; }
-  70%, 100% { transform: scale(2.2); opacity: 0; }
+  0% { transform: scale(0.9); opacity: 0.8; }
+  70%, 100% { transform: scale(2.6); opacity: 0; }
 }
 
 
@@ -180,8 +181,8 @@ picture { display: contents; }
   .plane, .sash-photo { transform: none !important; }
   .sash-photo { translate: calc(var(--open) * var(--travel)) 0; }
   .door-toggle { --zoom: 1; }
-  .door-toggle.is-inviting::before { animation: none; opacity: 0.5; transform: scale(1.35); }
-  .door-toggle.is-inviting::after { animation: none; }
+  .door-toggle.is-inviting::before { animation: none; opacity: 0.6; }
+  .door-toggle.is-inviting::after { animation: none; opacity: 0.6; transform: scale(1.5); }
 }
 
 /* short laptop screens: the headline and its line shrink so the buttons stay clear of the colour panel */
@@ -190,9 +191,16 @@ picture { display: contents; }
   .plate--label p:last-child { margin-top: var(--sc-3); font-size: var(--sc-t-base); }
 }
 
-/* a phone on its side: the hero is taller than the screen, keep the lettering short,
-   and lift the door button above the handle so the bottom bar never cuts it */
+/* a phone on its side: the hero is taller than the screen, keep the lettering short */
 @media (max-height: 560px) and (min-aspect-ratio: 4/5) {
   .plate--label p:last-child { display: none; }
-  .door-toggle { margin-top: -4rem; }
+}
+
+/* a phone on its side has the bottom bar: the photo fits the screen above it, so the handle is in view,
+   and the bar's own buttons stand in for the hero's */
+@media (max-width: 860px) and (max-height: 560px) and (min-aspect-ratio: 4/5) {
+  .hero { height: auto; min-height: 0; container-type: normal; }
+  .hero__stage { height: max(calc(100svh - var(--actbar-h, 0px)), 18rem); container-type: size; }
+  .plate--label { top: calc(var(--chrome-h) + 1.5rem); }
+  .hero-cta { display: none; }
 }
