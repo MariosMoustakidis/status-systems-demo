@@ -168,7 +168,6 @@
     // ---- the hero door: it opens by itself once, then the visitor works it --
     var scene = hero.querySelector('.scene');
     var doorButton = hero.querySelector('[data-door]');
-    var doorLabel = hero.querySelector('[data-door-label]');
     // the buttons sit under the lettering, however many lines it wraps to
     var heroLabel = hero.querySelector('.plate--label');
     new ResizeObserver(function () {
@@ -193,10 +192,13 @@
       door.ms = animate && !reduce ? OPEN_MS * Math.abs(target - door.value) : 0;
       var open = target === 1;
       doorButton.setAttribute('aria-pressed', String(open));
-      doorLabel.textContent = open ? 'Κλείσιμο' : 'Άνοιγμα';
       doorButton.setAttribute('aria-label', open ? 'Κλείστε τη συρόμενη πόρτα' : 'Ανοίξτε τη συρόμενη πόρτα');
     }
+    // the button ripples once the door has opened, until the visitor first works it
+    var invited = false;
     doorButton.addEventListener('click', function () {
+      invited = true;
+      doorButton.classList.remove('is-inviting');
       setDoor(door.to === 1 ? 0 : 1, true);
     });
 
@@ -232,6 +234,10 @@
       if (Math.abs(door.value - lastOpen) > 0.0005) {
         scene.style.setProperty('--open', door.value.toFixed(4));
         lastOpen = door.value;
+      }
+      if (!invited && t === 1 && door.to === 1) {
+        invited = true;
+        doorButton.classList.add('is-inviting');
       }
       pointer.x += (pointer.tx - pointer.x) * 0.07;
       pointer.y += (pointer.ty - pointer.y) * 0.07;
